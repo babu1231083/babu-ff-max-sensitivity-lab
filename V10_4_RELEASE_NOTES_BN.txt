@@ -1,0 +1,16 @@
+BABU FF MAX SENSITIVITY LAB — V10.4 RELEASE NOTES
+তারিখ: ১৫ ডিসেম্বর ২০২৬
+
+V10.3-এর বিদ্যমান ফিচার ও ডেটা কাঠামো অক্ষত রেখে এই আপডেটে যোগ/পরিবর্তন:
+1. Game Profile নির্বাচন আরও স্পষ্ট করা হয়েছে: Free Fire (Normal) এবং Free Fire MAX আলাদা করে নির্বাচন করা যায়।
+2. Calibration history আগে থেকেই game name অনুযায়ী filter হয়; UI-তে স্পষ্ট করা হয়েছে যে Normal-এর test MAX profile-এ এবং MAX-এর test Normal profile-এ মেশানো হবে না।
+3. Android Display Density/DPI-তে Custom মান লেখার ঘর যোগ হয়েছে। ব্যবহারকারী নিজের বর্তমান DPI জানলে লিখতে পারবেন।
+4. Custom DPI 100–1000-এর বাইরে হলে validation দেখাবে; DPI-কে headshot multiplier বা touch boost হিসেবে ব্যবহার করা হয় না।
+5. Profile copy/export-এ Custom DPI-র মান অন্তর্ভুক্ত হবে।
+6. Service worker cache version V10.4 করা হয়েছে যাতে update-এর পর পুরোনো shell cache না থাকে।
+
+সততা ও সীমাবদ্ধতা:
+- কোনো sensitivity বা DPI 100% headshot নিশ্চিত করে না।
+- Normal ও MAX-এর আলাদা test history আছে; কিন্তু অযাচাইকৃত arbitrary base offset যোগ করা হয়নি। একই control scale-এ starting estimate থেকে শুরু করে প্রতিটি গেমের নিজস্ব test result অনুযায়ী আলাদাভাবে calibration হবে।
+- DPI হলো Android display density; এটি touch sampling rate নয় এবং সরাসরি game sensitivity বাড়ায় না। Factory/default DPI নিরাপদ সূচনা।
+- ZIP integrity, inline JavaScript syntax ও duplicate HTML ID পরীক্ষা করা হবে; বাস্তব Android/browser testing এবং Netlify deployment আলাদা ধাপ।

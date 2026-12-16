@@ -1,0 +1,26 @@
+BABU FF MAX SENSITIVITY LAB — V10.5 RELEASE NOTES
+
+V10.5 PLAYER FEEDBACK CALIBRATION
+
+NEW
+- Testing Database can optionally record total attempts and successful headshots.
+- Test records show the self-reported success ratio.
+- Calibration insight summarizes recorded results for the same device, selected game and weapon.
+- When enough records exist, it compares the latest three measured tests with the preceding three.
+- Feedback records store Free Fire Normal vs Free Fire MAX separately.
+- Optional central feedback submission is available through a Netlify Function and private Supabase table; it requires explicit player consent and server configuration.
+- The generated game selection is copied into the test and feedback forms.
+- Unlisted device models remain supported through custom-model entry; hardware specifications must be entered/verified by the user.
+
+IMPORTANT LIMITS
+- Headshot ratio is a user-entered practice metric, not a guarantee and not proof that sensitivity caused a change.
+- Headshot ratio alone does not automatically alter sensitivity. Calibration recommendations rely on repeated control feedback under comparable conditions.
+- Device catalogues cannot guarantee every regional model variant. Custom model entry is provided.
+- DPI is recorded as display-density context; it is not treated as a touch-sensitivity multiplier.
+- Tests are stored locally. Feedback is stored locally by default; central submission happens only after explicit consent and only when the backend is configured. Free-text comments, names, email and Gamer ID are not sent to the central endpoint.
+- No live browser/device test or Netlify deployment is included in this ZIP.
+
+VALIDATION
+- ZIP integrity checked after packaging.
+- Inline JavaScript syntax checked with Node.js.
+- Manual testing on physical devices is still required.

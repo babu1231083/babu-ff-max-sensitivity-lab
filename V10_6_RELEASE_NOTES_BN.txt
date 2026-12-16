@@ -1,0 +1,17 @@
+BABU FF MAX SENSITIVITY LAB — V10.6 RELEASE NOTES
+
+NEW: PREMIUM AI PHONE SCREENSHOT SCANNER
+- About Phone screenshot required; All Specs and Display Settings screenshots optional.
+- Premium 3-step workflow: upload, AI detection, verify and apply.
+- Image previews and in-browser resizing before submission.
+- Detects visible brand, model, variant, RAM, storage, chipset, OS, resolution, refresh rate and display size.
+- Unknown values remain unknown; no silent hardware guessing.
+- User consent required before image submission. Reminds users to hide IMEI, serial number, phone number and account details.
+- Screenshot bytes are not stored by this static site or the new function; they are sent to the configured AI provider for processing, subject to that provider's policies.
+- New Netlify function: netlify/functions/phone-scan.mjs. Disabled by default.
+
+SERVER SETUP REQUIRED
+Set PHONE_SCAN_ALLOWED_ORIGIN, OPENAI_API_KEY, OPENAI_VISION_MODEL (vision-capable), and configure durable production rate limiting before PHONE_SCAN_ENABLED=true. Do not expose keys in frontend.
+
+LIMITATIONS
+This scans visible phone specifications only. It cannot guarantee perfect sensitivity, headshots, or recommend an unverified DPI target. User confirmation is required. Live screenshot scanning is not active until the backend is configured.

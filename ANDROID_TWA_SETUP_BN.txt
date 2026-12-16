@@ -1,0 +1,5 @@
+ANDROID APP / PLAY STORE — পরের ধাপ
+
+এই প্যাকেজে PWA প্রস্তুত করা হয়েছে, কিন্তু signed APK/AAB তৈরি হয়নি। Android app প্রকাশের জন্য প্রথমে live HTTPS custom domain ঠিক করতে হবে। এরপর Bubblewrap দিয়ে Trusted Web Activity wrapper তৈরি, Android signing key নিরাপদে রাখা, Play Console developer account, app listing, privacy URL, screenshots ও policy declaration সম্পন্ন করতে হবে। Play Store-এ প্রকাশ ও ফি/অ্যাকাউন্টের কাজ মালিককেই করতে হবে।
+
+গুরুত্বপূর্ণ: domain স্থির হওয়ার আগে Android package name, assetlinks.json ও signing fingerprint চূড়ান্ত করা ঠিক নয়।

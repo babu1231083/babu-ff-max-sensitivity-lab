@@ -1,0 +1,24 @@
+BABU FF MAX SENSITIVITY LAB — V10.6.2 AUDIT FIXES
+Date: 16 December 2026
+
+COMPLETED IN THIS PACKAGE
+1. Canonical URL, Open Graph URL and JSON-LD website URL now use the confirmed live origin: https://babuff.netlify.app/
+2. robots.txt and sitemap.xml now reference the confirmed live origin.
+3. Service-worker cache name bumped so returning visitors can receive the updated site shell.
+4. Package version and visible site version updated to 10.6.2.
+5. Added a mobile-friendly 404 page.
+6. Static source checks: no duplicate HTML IDs found (132 IDs); inline application JavaScript syntax check passed; Netlify function JavaScript syntax checks passed.
+
+NOT ENABLED — OWNER ACTION REQUIRED
+- AI Phone Scanner: remains OFF until the owner configures a vision API key/model and durable server-side rate limiting / abuse protection in Netlify.
+- AI Advice: remains OFF until server environment variables and rate limiting are configured.
+- Cloud Sync and central feedback: require Supabase project/schema, private service-role key, exact allowed origin and abuse protection.
+- AdSense: no ad code added; requires eligible publisher account, approval and publisher ID. Do not bypass age requirements.
+- Search Console: owner must verify site ownership and submit https://babuff.netlify.app/sitemap.xml.
+
+DEPLOY
+Deploy the ENTIRE extracted project root to the existing GitHub repository connected to Netlify. Preserve site/, netlify/, backend/, netlify.toml and package.json. Do not upload only site/ if Netlify Functions are needed.
+After deploy, check https://babuff.netlify.app/ and https://babuff.netlify.app/sitemap.xml.
+
+LIMITATIONS
+This audit is a static source review. It does not prove live browser behavior, API connectivity, security under attack, Lighthouse scores, Google indexing, AdSense approval, or AI output accuracy. No secret/API key has been added.

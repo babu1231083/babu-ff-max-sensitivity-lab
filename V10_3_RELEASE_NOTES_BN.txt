@@ -1,0 +1,15 @@
+BABU FF MAX SENSITIVITY LAB — V10.3 RELEASE NOTES
+তারিখ: ১৫ ডিসেম্বর ২০২৬
+
+V10.2-এর বিদ্যমান ফিচার সংরক্ষণ করে এই আপডেটে যোগ হয়েছে:
+1. Xiaomi/Redmi/POCO, Samsung, realme, OPPO, vivo/iQOO, Infinix, TECNO, iPhone এবং অন্যান্য Android ফোনের জন্য ব্র্যান্ডভিত্তিক Phone Optimization Guide।
+2. নির্বাচিত ফোনের ব্র্যান্ড অনুযায়ী Game Mode/Game Space/Game Booster-এর সাধারণ পথ দেখানো। OS version/region অনুযায়ী menu name বদলাতে পারে—এটি উল্লেখ করা হয়েছে।
+3. DPI / Display Density-এর নিরাপদ ব্যাখ্যা: কোনো ফোনের জন্য যাচাই ছাড়া “perfect DPI” দেখানো হয় না; factory/default scaling রাখা নিরাপদ সূচনা। DPI touch sampling rate বাড়ায় না।
+4. Display, refresh rate, battery saver, background apps, game performance এবং অজানা Developer Options এড়িয়ে চলার checklist।
+5. Service worker cache version V10.3 করা হয়েছে।
+
+সততা ও সীমাবদ্ধতা:
+- Sensitivity values পরীক্ষার জন্য starting estimate; 100% perfect বা guaranteed headshot নয়।
+- প্রকৃত উন্নতির জন্য একই ফোন, একই game version, একই FPS ও একই practice conditions-এ repeated user test প্রয়োজন।
+- ফোনের menu নাম brand, Android version ও region অনুযায়ী বদলাতে পারে।
+- নতুন বাস্তব ফোন/ব্রাউজারে পরীক্ষা ও Netlify deployment এখনো ব্যবহারকারীকে করতে হবে।

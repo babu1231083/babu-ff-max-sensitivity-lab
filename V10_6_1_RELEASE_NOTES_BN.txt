@@ -1,0 +1,8 @@
+BABU FF MAX SENSITIVITY LAB — V10.6.1
+
+- All Specs / Device Info-তে দৃশ্যমান ঐচ্ছিক / OPTIONAL badge যোগ করা হয়েছে।
+- Display Settings-এ দৃশ্যমান ঐচ্ছিক / OPTIONAL badge যোগ করা হয়েছে।
+- About Phone required; বাকি দুই screenshot optional—এটি স্পষ্ট করা হয়েছে।
+- তিন ধরনের screenshot কোথা থেকে নিতে হবে তার step-by-step guide যোগ করা হয়েছে।
+- Netlify AI Phone Scanner activation checklist, প্রয়োজনীয় environment variable এবং নিরাপত্তা-শর্ত README-তে যোগ করা হয়েছে।
+- AI scanner default OFF-ই থাকে; durable server-side rate limiting ছাড়া ON করা যাবে না।

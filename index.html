@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d18">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="description" content="BABU FF MAX Sensitivity Lab — Free Fire ও Free Fire MAX-এর জন্য device-aware starting sensitivity, HUD guide, calibration এবং practice feedback tool.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="googlebot" content="index,follow">
+<link rel="canonical" href="https://babuff.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BABU FF MAX Sensitivity Lab">
+<meta property="og:description" content="Free Fire ও Free Fire MAX-এর জন্য বিনামূল্যের sensitivity starting profile ও calibration guide.">
+<meta property="og:url" content="https://babuff.netlify.app/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"BABU FF MAX Sensitivity Lab","url":"https://babuff.netlify.app/","description":"Free Fire and Free Fire MAX sensitivity starting profiles, HUD guidance and calibration practice tool."}</script>
+<title>BABU FF MAX Sensitivity Lab V10.6.2 | Free Fire Sensitivity Tool</title>
+<style>
+:root{--bg:#080d18;--panel:#111c30;--panel2:#172840;--line:#304762;--muted:#a9bad0;--text:#f5f8ff;--mint:#42e6bd;--blue:#72bfff;--gold:#ffd27a;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#193a55 0,transparent 42%),linear-gradient(145deg,#080d18,#0d1728 60%,#121f33);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Noto Sans Bengali",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:18px 15px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:12px;font-weight:950;letter-spacing:.15em;color:var(--mint)}.status,.tag{border:1px solid var(--line);border-radius:30px;padding:6px 10px;color:#cde5f5;font-size:10px;font-weight:800}.hero{position:relative;overflow:hidden;margin:18px 0;padding:clamp(24px,6vw,55px);border:1px solid #28556e;border-radius:25px;background:linear-gradient(115deg,#0e2a3b,#111c30 60%,#182943);box-shadow:0 22px 60px #0006}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #00e5ad44;border-radius:50%;right:-80px;top:-120px;box-shadow:0 0 0 25px #00e5ad10,0 0 0 55px #53baff0b;pointer-events:none}.kicker{font-size:11px;letter-spacing:.2em;color:var(--mint);font-weight:900}.hero h1{font-size:clamp(52px,12vw,100px);line-height:1;margin:10px 0;background:linear-gradient(90deg,#fff,#9affdf,#5bc3ff);background-clip:text;color:transparent;animation:glow 2.8s ease-in-out infinite alternate}.hero h2{font-size:clamp(17px,3vw,23px);margin:0}.hero p{max-width:650px;color:#b8cbe0}.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.tag{background:#0a1727}.welcome{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:#050a13ee;backdrop-filter:blur(12px)}.welcomeBox{width:min(520px,100%);text-align:center;padding:30px 22px;border:1px solid #2b6570;border-radius:24px;background:linear-gradient(145deg,#112b3c,#10192a);box-shadow:0 25px 90px #000b}.welcomeBox h2{font-size:clamp(26px,7vw,42px);color:#8fffe0;text-shadow:0 0 25px #00e5ad88;animation:pulse 1.8s infinite}.welcomeBox p{color:#b5c8dc}.grid{display:grid;grid-template-columns:1fr .95fr;gap:16px}.card{background:linear-gradient(155deg,#111e32,#0d1727);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 12px 34px #0004}.head{display:flex;align-items:center;gap:10px}.num{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#123d39;color:var(--mint);font-weight:900}.card h2{font-size:18px;margin:0}.sub,.hint{font-size:12px;color:var(--muted)}label{display:block;font-size:12px;font-weight:850;color:#c6d6e9;margin:13px 0 6px}input,select{width:100%;background:#091423;border:1px solid #304762;border-radius:10px;color:var(--text);padding:12px;outline:none}input:focus,select:focus{border-color:var(--mint);box-shadow:0 0 0 3px #00e5ad1b}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mode{background:#0a1524;color:#cbd9e9;border:1px solid #30445f;border-radius:10px;padding:10px 4px;font-size:11px;font-weight:800}.mode.active{border-color:var(--mint);background:#10382f;color:#adffe2}.btn{border:0;border-radius:11px;padding:13px 16px;background:linear-gradient(90deg,#00d99e,#49bfff);color:#04151a;font-weight:950}.btn.full{width:100%;margin-top:17px}.btn.secondary{background:#1b3049;color:#eaf7ff;border:1px solid #3b5875}.btn:disabled{opacity:.5;cursor:not-allowed}.searchwrap{position:relative}.suggest{display:none;position:absolute;z-index:5;top:calc(100% + 4px);left:0;right:0;max-height:220px;overflow:auto;background:#101e30;border:1px solid #36506d;border-radius:11px}.suggest button{width:100%;text-align:left;padding:10px;background:none;color:white;border:0;border-bottom:1px solid #26394f}.suggest button:hover{background:#1a3047}.selected{margin-top:8px;color:#baffea;background:#0b2b27;border:1px solid #1d6956;border-radius:9px;padding:8px;font-size:11px}.empty{min-height:330px;display:grid;place-items:center;text-align:center;color:var(--muted)}.results{display:none}.resulttop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.vals{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}.val{background:#091523;border:1px solid #263b55;border-radius:11px;padding:11px}.val span{display:block;color:var(--muted);font-size:11px}.val strong{font-size:27px;color:var(--mint)}.meter{height:5px;background:#27384d;border-radius:8px;margin-top:6px;overflow:hidden}.meter i{height:100%;display:block;background:linear-gradient(90deg,var(--mint),var(--blue))}.line{display:flex;justify-content:space-between;gap:10px;background:#091523;border:1px solid #263b55;border-radius:10px;padding:10px;margin-top:8px;font-size:12px}.line b{color:#dffdf4;text-align:right}.notice{padding:11px;border-left:3px solid var(--gold);border-radius:8px;background:#2b2417;color:#f2dfbd;font-size:11px;margin-top:13px}.good{border-left-color:var(--mint);background:#0c2927;color:#c8ffed}.section{margin-top:16px}.section ul{padding-left:19px;color:var(--muted);font-size:12px}.savedItem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;margin-top:8px;background:#0a1524;border:1px solid #263b55;border-radius:10px;font-size:12px}.smallbtn{padding:7px 9px;border:1px solid #3b5875;border-radius:8px;background:#17283d;color:white;font-size:11px}.foot{text-align:center;color:#7488a1;font-size:11px;margin-top:22px}.pulse{animation:pulse 2s infinite}@keyframes glow{to{filter:drop-shadow(0 0 15px #00e5ad66)}}@keyframes pulse{50%{text-shadow:0 0 32px #00e5ad}}@media(max-width:800px){.grid{grid-template-columns:1fr}.modes{grid-template-columns:repeat(2,1fr)}.empty{min-height:190px}}
+
+.featureGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.featureCard{background:#0a1524;border:1px solid #304762;border-radius:12px;padding:13px}
+.featureCard h3{font-size:14px;margin:0 0 6px;color:#eaf7ff}
+.featureCard p{font-size:11px;color:var(--muted);margin:5px 0}
+.fieldHelp{font-size:10px;color:#93a8bf;margin-top:4px}
+.tableWrap{overflow:auto;margin-top:10px}
+.dataTable{width:100%;border-collapse:collapse;font-size:11px;min-width:520px}
+.dataTable th,.dataTable td{padding:9px;border-bottom:1px solid #263b55;text-align:left}
+.dataTable th{color:#9fead8}
+.statePill{display:inline-block;padding:3px 7px;border-radius:20px;font-size:10px;border:1px solid #52647b}
+.stateLocal{color:#ffd27a;border-color:#826a38}
+.stateReady{color:#9affdf;border-color:#28735f}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.formGrid .wide{grid-column:1/-1}
+textarea{width:100%;min-height:78px;background:#091423;border:1px solid #304762;border-radius:10px;color:var(--text);padding:12px;font:inherit;resize:vertical}
+textarea:focus{outline:none;border-color:var(--mint)}
+@media(max-width:650px){.featureGrid,.formGrid{grid-template-columns:1fr}.formGrid .wide{grid-column:auto}}
+
+
+/* V10.6 Premium Phone Screenshot Scanner */
+.scanCard{margin:16px 0;border:1px solid #367b86;background:radial-gradient(circle at 100% 0,#16445a66,transparent 38%),linear-gradient(145deg,#101f34,#0b1728);box-shadow:0 18px 48px #0006}
+.scanHero{display:flex;align-items:flex-start;gap:13px}.scanIcon{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#00d99e,#4abfff);color:#03151b;font-size:23px;font-weight:1000}
+.scanSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}.scanStep{border:1px solid #304762;border-radius:12px;padding:11px;background:#091523}.scanStep b{display:block;color:#9affdf;font-size:12px}.scanStep span{font-size:10px;color:var(--muted)}
+.scanUploadGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.scanUpload{display:block;border:1px dashed #4a7890;border-radius:13px;padding:12px;background:#0a1727;min-width:0}.scanUpload strong{display:block;font-size:12px;color:#e8f8ff}.scanUpload small{display:block;color:#9fb5ca;font-size:10px;margin:5px 0 8px}.scanUpload input{padding:8px;font-size:10px}.scanPreview{display:block;width:100%;max-height:130px;object-fit:contain;border-radius:8px;margin-top:8px;background:#050b14}.scanResult{display:none;margin-top:13px;border:1px solid #286e5b;border-radius:12px;padding:13px;background:#0b2825}.scanResult dl{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}.scanResult dl div{background:#081c1c;padding:8px;border-radius:8px;min-width:0}.scanResult dt{font-size:10px;color:#94b8ae}.scanResult dd{margin:2px 0 0;font-size:12px;font-weight:800;overflow-wrap:anywhere}.scanStatus{font-size:12px;color:#bde9df;margin-top:9px;min-height:18px}.scanConsent{display:flex;gap:9px;align-items:flex-start;font-size:11px;color:#b8cbe0;margin-top:12px}.scanConsent input{width:auto;margin-top:3px}.scanBadge.optional{border-color:#66758d;color:#d3deee;background:#172438}.scanBadge{display:inline-block;border:1px solid #397d70;border-radius:20px;padding:4px 8px;color:#9affdf;font-size:10px;font-weight:800}
+@media(max-width:650px){.scanSteps,.scanUploadGrid{grid-template-columns:1fr}.scanResult dl{grid-template-columns:1fr 1fr}.scanHero{align-items:center}}
+
+</style>
+</head>
+<body>
+<div class="welcome" id="welcome"><div class="welcomeBox"><div class="kicker">YOUR FREE GAMING TOOL</div><h2>BABU FF MAX</h2><h3>WELCOME TO SENSITIVITY GENERATOR</h3><p>স্বাগতম! শুরু করতে নিচের বাটনে চাপ দাও। Welcome voice ঐচ্ছিক।</p><button class="btn" id="startBtn">▶ শুরু করুন</button><p class="hint">ব্রাউজারের নিয়ম অনুযায়ী শব্দ চালাতে এই বাটনে চাপ প্রয়োজন।</p></div></div>
+<div class="wrap">
+<div class="notice good" role="status"><b>V10.6.2 BUILD:</b> Device-based calibration, player headshot test metrics, game-separated feedback, device reference list, saved profiles, test history ও JSON backup। Cloud Login, server database, live AI এবং বিজ্ঞাপন এখনো সংযুক্ত নয়।</div>
+<section class="card" id="cloudSetupNotice" style="margin:12px 0;border-color:#826a38">
+<b>V10 Optional Backend Setup Status</b><p class="hint">এই Build-এ login ছাড়াই recovery-key ভিত্তিক cloud sync এবং server-side AI-এর backend scaffold আছে। Netlify ও Supabase configuration না করা পর্যন্ত এগুলো কাজ করবে না। Login/Admin dashboard এই প্রকল্পে বাধ্যতামূলক নয়।</p>
+<div class="row"><button class="smallbtn" id="installAppBtn" hidden>Install App</button><span class="hint" id="pwaStatus">PWA: browser support check pending</span></div>
+</section>
+<div class="top"><div class="brand">BABU / FF SENSITIVITY LAB V10.6</div><div class="status">CALIBRATION EDITION</div></div>
+<header class="hero"><div class="kicker">DEVICE-AWARE STARTING PROFILES</div><h1>BABU</h1><h2>FREE FIRE + FREE FIRE MAX SENSITIVITY LAB</h2><p>Free Fire অথবা Free Fire MAX বেছে নিয়ে ফোন, খেলার ধরন ও আঙুলের layout অনুযায়ী পরীক্ষাযোগ্য sensitivity, fire button এবং HUD guide তৈরি করো।</p><div class="tags"><span class="tag">PHONE SEARCH</span><span class="tag">CUSTOM PROFILE</span><span class="tag">CALIBRATION</span><span class="tag">FREE ACCESS</span></div></header>
+<section class="card scanCard" id="phoneScanner" aria-labelledby="scannerTitle">
+ <div class="scanHero"><div class="scanIcon">AI</div><div><div class="kicker">PREMIUM DEVICE SCAN · V10.6</div><h2 id="scannerTitle">AI Phone Screenshot Scanner</h2><p class="sub">About Phone ও Display Settings-এর স্ক্রিনশট দিয়ে ফোনের তথ্য শনাক্ত করো; যাচাই করে Generator-এ বসাও।</p></div></div>
+ <div class="scanSteps"><div class="scanStep"><b>01 · Screenshot</b><span>নির্দেশনা অনুযায়ী ছবি নির্বাচন</span></div><div class="scanStep"><b>02 · AI Detection</b><span>দেখা তথ্য পড়বে; অজানা অনুমান করবে না</span></div><div class="scanStep"><b>03 · Verify & Apply</b><span>তুমি যাচাই করে ফর্মে বসাবে</span></div></div>
+ <div class="scanUploadGrid">
+  <label class="scanUpload" for="scanAbout"><strong>① About Phone <span class="scanBadge">প্রয়োজনীয়</span></strong><small>Brand, Model, RAM/Storage ও OS দেখা যায় এমন স্ক্রিনশট।</small><input id="scanAbout" type="file" accept="image/png,image/jpeg,image/webp"><img id="previewAbout" class="scanPreview" alt="About Phone screenshot preview" hidden></label>
+  <label class="scanUpload" for="scanSpecs"><strong>② All Specs / Device Info <span class="scanBadge optional">ঐচ্ছিক · OPTIONAL</span></strong><small>Chipset, RAM variant, resolution বা model code থাকলে দাও। না দিলেও About Phone দিয়ে স্ক্যান শুরু হবে।</small><input id="scanSpecs" type="file" accept="image/png,image/jpeg,image/webp"><img id="previewSpecs" class="scanPreview" alt="Device specifications screenshot preview" hidden></label>
+  <label class="scanUpload" for="scanDisplay"><strong>③ Display Settings <span class="scanBadge optional">ঐচ্ছিক · OPTIONAL</span></strong><small>Refresh rate, display resolution বা display size দেখা গেলে দাও। না দিলেও স্ক্যান শুরু হবে।</small><input id="scanDisplay" type="file" accept="image/png,image/jpeg,image/webp"><img id="previewDisplay" class="scanPreview" alt="Display settings screenshot preview" hidden></label>
+ </div>
+ <div class="notice" style="margin-top:10px"><b>কোন স্ক্রিনশট কোথায় পাবে?</b><ol><li><b>About Phone (প্রয়োজনীয়):</b> Settings → About phone। Brand, Model, RAM/Storage দেখা যায় এমন পুরো অংশের ছবি দাও।</li><li><b>All Specs / Device Info (ঐচ্ছিক):</b> About phone → All specs / Detailed info and specs। Processor, model code ও resolution দেখা গেলে দাও।</li><li><b>Display Settings (ঐচ্ছিক):</b> Settings → Display → Refresh rate / Screen refresh rate। Refresh rate দেখা যায় এমন ছবি দাও।</li></ol><p class="hint">প্রথম ছবি ছাড়া স্ক্যান শুরু হবে না। ২ ও ৩ নম্বর ছবি দিলে শনাক্ত তথ্য cross-check করা সহজ হয়। মেনুর নাম ফোনভেদে বদলাতে পারে। IMEI, Serial Number, ফোন নম্বর, notification বা account detail crop/blur করে দাও।</p></div>
+ <label class="scanConsent"><input id="scanConsent" type="checkbox"><span>আমি বুঝেছি নির্বাচিত ছবি এই ওয়েবসাইটের কনফিগার করা AI সার্ভিসে বিশ্লেষণের জন্য পাঠানো হবে। ছবি ওয়েবসাইটের নিজস্ব ডাটাবেসে সংরক্ষণ করা হবে না; AI provider-এর processing/retention তার নিজস্ব নীতির অধীন।</span></label>
+ <button class="btn full" id="scanPhoneBtn" type="button">SCAN MY PHONE DETAILS</button>
+ <div class="scanStatus" id="scanStatus" role="status" aria-live="polite">AI Scanner প্রস্তুত। About Phone screenshot নির্বাচন করো।</div>
+ <div class="scanResult" id="scanResult"><div class="row" style="align-items:center"><b>Detected Phone Details</b><span class="scanBadge" id="scanConfidence">তথ্য যাচাই প্রয়োজন</span></div><dl id="scanFields"></dl><p class="hint" id="scanMissing"></p><button class="btn full" id="applyScanBtn" type="button">VERIFY DETAILS & APPLY TO GENERATOR</button><p class="hint">AI-এর শনাক্ত করা তথ্য Generator-এ বসানোর আগে মিলিয়ে নাও। ভুল বা অনিশ্চিত তথ্য সংশোধন করো।</p></div>
+</section>
+<nav class="tags" aria-label="Site information"><a class="tag" href="#generator">Generator</a><a class="tag" href="#aboutSite">About</a><a class="tag" href="#privacyNotice">Privacy Policy</a><a class="tag" href="#disclaimer">Disclaimer</a><a class="tag" href="#contactSite">Contact</a></nav>
+<main class="grid">
+<section class="card"><div class="head"><span class="num">01</span><h2>তোমার ফোন নির্বাচন করো</h2></div><p class="sub">ব্র্যান্ড/মডেল লিখে খুঁজো। তালিকায় ফোন না থাকলেও পুরো মডেল নাম লিখে নিজস্ব মডেল হিসেবে Generate করতে পারবে; RAM, Refresh Rate ও অন্যান্য তথ্য নিজে যাচাই করে দেবে।</p>
+<label for="phone">PHONE MODEL</label><div class="searchwrap"><input id="phone" autocomplete="off" placeholder="যেমন: Redmi 10, Galaxy A15"><div class="suggest" id="suggest"></div></div><div id="selected" class="selected" style="display:none"></div>
+<div class="row"><div><label for="ram">RAM</label><select id="ram"><option>3</option><option selected>4</option><option>6</option><option>8</option><option>12</option><option>16</option></select></div><div><label for="hz">DISPLAY REFRESH RATE</label><select id="hz"><option value="60">60 Hz</option><option value="90" selected>90 Hz</option><option value="120">120 Hz</option><option value="144">144 Hz</option><option value="unknown">জানি না</option></select></div></div>
+<div class="row"><div><label for="fps">তোমার স্থিতিশীল FPS</label><select id="fps"><option value="30">30 FPS</option><option value="45">45 FPS</option><option value="60" selected>60 FPS</option><option value="90">90 FPS</option><option value="unknown">জানি না</option></select></div><div><label for="fingers">FINGER LAYOUT</label><select id="fingers"><option value="2">2 Finger</option><option value="3">3 Finger</option><option value="4">4 Finger</option><option value="6">6 Finger</option></select></div></div>
+<label>GAME MODE</label><div class="modes" id="modes"><button class="mode active" data-mode="BR Ranked">BR Ranked</button><button class="mode" data-mode="CS Ranked">CS Ranked</button><button class="mode" data-mode="Custom">Custom</button><button class="mode" data-mode="Lone Wolf">Lone Wolf</button></div>
+<label for="game">GAME PROFILE নির্বাচন করো</label><select id="game"><option value="Free Fire MAX">Free Fire MAX</option><option value="Free Fire">Free Fire (Normal)</option></select><p class="fieldHelp">Normal ও MAX-এর Test History আলাদা রাখা হয়। যে ভার্সনে খেলবে সেটি বেছে নিয়ে Generate করো; এক ভার্সনের পরীক্ষার ফল অন্য ভার্সনের সেটিংসে মেশানো হবে না।</p>
+<div class="row"><div><label for="style">PLAY STYLE</label><select id="style"><option value="rush">Aggressive / Rusher</option><option value="balanced" selected>Balanced</option><option value="support">Support / Tactical</option><option value="sniper">Sniper / Long-range</option></select></div><div><label for="goal">AIMING PRIORITY</label><select id="goal"><option value="head">Close-range control</option><option value="all" selected>All-round</option><option value="scope">Scope control</option></select></div></div>
+<label for="feel">বর্তমান Aim কেমন লাগে?</label><select id="feel"><option value="neutral">নতুন / বুঝতে পারছি না</option><option value="over">লক্ষ্য ছাড়িয়ে চলে যায়</option><option value="under">লক্ষ্যে পৌঁছাতে ধীর লাগে</option><option value="shaky">Aim কাঁপে / স্থির থাকে না</option><option value="recoil">গুলি চালালে Aim উপরে উঠে যায়</option></select>
+<div class="section" style="border-top:1px solid var(--line);padding-top:12px">
+<h2>Advanced Calibration তথ্য</h2><p class="hint">যত বেশি সঠিক তথ্য দেবে, তত ভালোভাবে প্রাথমিক সেটিংস সাজানো যাবে। না জানলে Unknown রাখো।</p>
+<div class="row"><div><label for="weapon">প্রধান Weapon</label><select id="weapon"><option value="mixed">Mixed / সব ধরনের</option><option value="smg">SMG (MP40 / UMP)</option><option value="shotgun">Shotgun (M1887 / M590)</option><option value="ar">AR (AK / SCAR / XM8)</option><option value="dmr">DMR (AC80 / Woodpecker)</option><option value="sniper">Sniper</option></select></div><div><label for="gyro">Gyroscope ব্যবহার</label><select id="gyro"><option value="off">বন্ধ</option><option value="scope">শুধু Scope-এ</option><option value="on">চালু / সবসময়</option><option value="unknown">জানি না</option></select></div></div>
+<div class="row"><div><label for="distance">সাধারণত লড়াইয়ের দূরত্ব</label><select id="distance"><option value="close">কাছাকাছি</option><option value="mid" selected>মাঝারি</option><option value="long">দূরের</option><option value="mixed">সব দূরত্ব</option></select></div><div><label for="touchFeel">Touch response কেমন লাগে?</label><select id="touchFeel"><option value="normal">স্বাভাবিক</option><option value="slow">ধীর / দেরিতে সাড়া দেয়</option><option value="fast">খুব দ্রুত / বেশি সরে যায়</option><option value="unknown">জানি না</option></select></div></div>
+<div class="row"><div><label for="resolution">Screen resolution</label><select id="resolution"><option value="unknown">জানি না</option><option value="720">HD / 720p class</option><option value="1080">FHD / 1080p class</option><option value="other">অন্যান্য</option></select></div><div><label for="variant">ফোনের exact variant</label><input id="variant" placeholder="যেমন: 4GB/128GB, 4G/5G"></div></div>
+<div class="row"><div><label for="chipset">Chipset / Processor (ঐচ্ছিক)</label><input id="chipset" placeholder="যেমন: Helio G88"></div><div><label for="touchRate">Touch sampling rate</label><select id="touchRate"><option value="unknown">জানি না / প্রকাশিত নয়</option><option value="120">120Hz</option><option value="180">180Hz</option><option value="240">240Hz</option><option value="360">360Hz</option><option value="480">480Hz বা বেশি</option></select></div></div>
+<div class="row"><div><label for="gameVersion">Game version (ঐচ্ছিক)</label><input id="gameVersion" placeholder="যেমন: বর্তমান আপডেট নম্বর"></div><div><label for="currentGeneral">বর্তমান General (ঐচ্ছিক)</label><input id="currentGeneral" type="number" min="0" max="200" placeholder="0–200"></div><div><label for="currentRed">বর্তমান Red Dot (ঐচ্ছিক)</label><input id="currentRed" type="number" min="0" max="200" placeholder="0–200"></div></div>
+<div class="row"><div><label for="dpi">Android Display Density / DPI (ঐচ্ছিক)</label><select id="dpi"><option value="unknown">জানি না / Default</option><option value="320">320 dpi</option><option value="360">360 dpi</option><option value="400">400 dpi</option><option value="420">420 dpi</option><option value="440">440 dpi</option><option value="480">480 dpi</option><option value="other">অন্যান্য / Custom</option></select><p class="fieldHelp">DPI স্ক্রিনের UI আকার বদলায়; এটি সরাসরি game sensitivity নয়। তাই DPI দিয়ে অযাচাইকৃত multiplier প্রয়োগ করা হয় না।</p></div><div><label for="dpiNote">DPI / Display size note (ঐচ্ছিক)</label><input id="dpiNote" placeholder="যেমন: Default / Small / Custom"></div><div><label for="dpiCustom">Custom DPI (জানা থাকলে)</label><input id="dpiCustom" type="number" min="100" max="1000" step="1" inputmode="numeric" placeholder="যেমন: 392"><p class="fieldHelp">শুধু নিজের বর্তমান মান লিখবে। এই সংখ্যা থেকে Headshot বা Touch boost অনুমান করা হবে না।</p></div></div>
+</div>
+<div class="row"><button class="btn full" id="generate">GENERATE STARTING PROFILE ↗</button><button class="btn secondary full" id="resetForm" type="button">RESET INPUTS</button></div><p class="hint">Reset Inputs শুধু ফর্মের ইনপুট মুছবে; Saved Profile, Test History বা Feedback মুছবে না।</p><p class="hint" id="quota">এই ব্রাউজারে দৈনিক সর্বোচ্চ ২৫টি স্থানীয় জেনারেশন।</p>
+</section>
+<section class="card"><div id="empty" class="empty"><div><div style="font-size:52px;color:#398b98">◎</div><b>তোমার Profile এখানে দেখা যাবে</b><p>ফোন নির্বাচন করে Generate চাপ দাও।</p></div></div><div id="results" class="results">
+<div class="resulttop"><div><div class="kicker">STARTING PROFILE</div><h2 id="resultName">তোমার ফোন</h2><div class="sub" id="meta"></div></div><button class="smallbtn" id="copy">COPY</button></div>
+<div class="vals" id="values"></div><div class="notice good" id="calibrationInsight" role="status">V10.6 Calibration Insight: পূর্বের পরীক্ষার ফল পাওয়া গেলে এখানে সতর্ক trend দেখানো হবে।</div><div class="line"><span>Profile confidence</span><b id="confidence">Needs testing</b></div><div class="line"><span>Weapon / calibration note</span><b id="weaponNote">—</b></div><div class="line"><span>DPI / Display Density</span><b id="dpiOut">Default / Unknown</b></div><div class="notice">DPI কেবল রেকর্ড ও স্ক্রিন UI প্রসঙ্গ বোঝার জন্য নেওয়া হয়েছে। Android display density একা Free Fire sensitivity নির্ধারণ করে না; তাই DPI বেশি/কম হলেই sensitivity বাড়ানো বা কমানো হয়নি।</div><div class="line"><span>Fire Button starting point</span><b id="fire"></b></div><div class="line"><span>Game Mode</span><b id="modeOut"></b></div><div class="notice good">এই Profile শুধু নির্বাচিত Game Version-এর জন্য। Normal ও MAX-এর calibration test আলাদাভাবে জমা হবে এবং আলাদা trend ব্যবহার করবে।</div>
+<div class="notice" id="caveat"></div>
+<div class="section"><h3>Optional AI Calibration Advice</h3><p class="hint">AI চালু করতে Netlify-তে server-side API key ও origin configure করতে হবে। API key কখনো এই HTML-এ থাকবে না। AI পরামর্শও নিশ্চিত sensitivity নয়।</p><button class="btn secondary full" id="aiAdviceBtn" type="button">GET AI CALIBRATION ADVICE</button><div id="aiAdviceStatus" class="hint" role="status" aria-live="polite"></div></div>
+<div class="section" id="phoneSettings">
+<h2>Advanced Phone Optimization Guide</h2>
+<p class="hint">এই নির্দেশনা নির্বাচিত ফোনের ব্র্যান্ড অনুযায়ী দেখানো হবে। মেনুর নাম OS version/region অনুযায়ী বদলাতে পারে। এগুলো stability ও comfort-এর জন্য—কোনো setting headshot নিশ্চিত করে না।</p>
+<div class="line"><span>Refresh Rate</span><b id="phoneRefresh">ফোনে সমর্থিত স্থিতিশীল Hz</b></div>
+<div class="line"><span>OS / Game Mode path</span><b id="oemGameMode">ফোন নির্বাচন করলে দেখাবে</b></div>
+<div class="line"><span>Recommended graphics</span><b>প্রথমে Smooth/Standard + স্থিতিশীল High FPS</b></div>
+<div class="line"><span>Battery / Performance</span><b>Battery Saver বন্ধ; Performance/Game mode থাকলে ব্যবহার</b></div>
+<div class="line"><span>DPI / Display Density</span><b id="dpiAdvice">Default density রাখো; custom DPI দরকার নেই</b></div>
+<div class="featureGrid" id="phoneOptimizationCards">
+ <div class="featureCard"><h3>Display & Touch</h3><p>ডিফল্ট Display size ও Touch setting দিয়ে শুরু করো। অজানা Developer Options পরিবর্তন কোরো না।</p></div>
+ <div class="featureCard"><h3>Game Performance</h3><p>গেমের আগে অপ্রয়োজনীয় অ্যাপ বন্ধ করো; স্থিতিশীল FPS-কে সর্বোচ্চ graphics-এর চেয়ে অগ্রাধিকার দাও।</p></div>
+</div>
+<div class="notice good" id="dpiSafety">DPI/Smallest width হলো Android display scaling; এটি touch sampling rate বা game sensitivity বাড়ায় না। নিরাপদ সূচনা: ফোনের factory/default মান অপরিবর্তিত রাখো।</div>
+<div class="notice">DPI যাচাই: Settings → Display → Display size/Screen zoom দেখো। Android-এর Developer options-এ “Smallest width” বদলালে UI খুব ছোট/বড় হতে পারে; তাই অজানা numeric DPI কপি করে বসিও না। iPhone-এ Android DPI setting নেই—Display Zoom ব্যবহার হয়।</div>
+<div class="notice">Performance checklist: (১) ফোন ঠান্ডা ও চার্জ যথেষ্ট রাখো, (২) Battery Saver বন্ধ রাখো, (৩) supported refresh rate ব্যবহার করো, (৪) Game Mode/Game Turbo-তে game যোগ করো, (৫) background download বন্ধ রাখো, (৬) গেমে স্থিতিশীল FPS বেছে নাও, (৭) touch/display default দিয়ে শুরু করো। “Force 4x MSAA”, “Disable HW overlays”, random GFX tools, booster/cleaner বা unknown developer tweaks ব্যবহার কোরো না।</div>
+<div class="notice">গুরুত্বপূর্ণ: “Zero Recoil / 0% Recoil” কোনো ফোন সেটিং বা sensitivity দিয়ে নিশ্চিত করা যায় না। এই টুল কোনো cheat, macro, aimbot বা game-file modification দেয় না।</div>
+</div>
+<div class="section">
+<h2>HUD Layout Guide</h2>
+<p class="hint">নিচের মানগুলো প্রাথমিক layout suggestion—নিজের হাতের মাপ ও স্ক্রিন অনুযায়ী Training Ground-এ সাজিয়ে নাও।</p>
+<div class="line"><span>Finger Layout</span><b id="hudFinger">—</b></div>
+<div class="line"><span>Fire Button Size</span><b id="fireHud">—</b></div>
+<div class="line"><span>HUD Layout Code</span><b id="hudCode">গেমের ভিতর থেকে তৈরি করতে হবে</b></div>
+<div class="notice good" id="hudGuide">HUD guide এখানে দেখা যাবে।</div>
+<div class="notice">সততা নোট: Free Fire-এর আসল shareable HUD code গেমের ভেতরে layout save/share করলে তৈরি হয়। ওয়েবসাইট বাইরে থেকে বৈধ code বানাতে পারে না—তাই ভুয়া code দেখানো হচ্ছে না। এই অংশে layout guide দেওয়া হচ্ছে।</div>
+</div>
+<div class="section"><h2>Training Ground Calibration</h2><ul><li>একই অস্ত্র, একই দূরত্ব ও একই scope দিয়ে পরীক্ষা করো।</li><li>বারবার লক্ষ্য ছাড়িয়ে গেলে General/Red Dot ২–৩ করে কমিয়ে পরীক্ষা করো।</li><li>লক্ষ্যে পৌঁছাতে না পারলে ২–৩ করে বাড়িয়ে পরীক্ষা করো।</li><li>একবারে একটি সেটিং বদলাও; আগের ও নতুন ফল লিখে রাখো।</li><li>FPS drop বা ফোন গরম থাকলে sensitivity বিচার করার আগে performance স্থিতিশীল করো।</li></ul><p class="hint">এই সংস্করণে ফোনের variant/chipset, refresh/FPS, touch sampling (জানা থাকলে), game version, weapon, gyro, distance, touch-feel এবং নিজের বর্তমান sensitivity-র তথ্য নিয়ে ছোট ধাপে calibration suggestion তৈরি হয়। এটি এখনো live AI বা lab-verified universal database নয়।</p></div>
+<div class="row"><button class="btn secondary" id="save">SAVE PROFILE</button><button class="btn secondary" id="download">DOWNLOAD TXT</button></div><p class="hint" id="copyStatus"></p>
+</div></section></main>
+<section class="card section"><div class="head"><span class="num">02</span><h2>Saved Profiles</h2></div><p class="sub">এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকবে। অন্য ফোনে নিজে থেকে Sync হবে না।</p><div id="savedList" class="hint">এখনো কোনো Profile সংরক্ষণ করা হয়নি।</div></section>
+<section class="card section"><div class="head"><span class="num">03</span><h2>স্বচ্ছতা ও নিরাপত্তা</h2></div><ul><li>এই সংস্করণে profile তৈরির আগে device, game, weapon, gyro, distance, touch-feel ও বর্তমান sensitivity-র তথ্য নেওয়া হয়; ফলটি calibration-based starting estimate, live AI বা lab-verified universal value নয়।</li><li>আরও নির্ভুলতার জন্য exact device variant, chipset, display resolution, actual stable FPS, touch sampling information (যদি নির্মাতা প্রকাশ করে), game version এবং ব্যবহারকারীর Training Ground test result দরকার।</li><li>ফোনের হার্ডওয়্যার তথ্যের ছোট তালিকাটি প্রাথমিক রেফারেন্স; সব অঞ্চল/ভ্যারিয়েন্ট যাচাই করা নয়। অজানা তথ্য নিজে নিশ্চিত করে দাও।</li><li>DPI পরিবর্তন করলে touch sampling rate বাড়ে না এবং headshot নিশ্চিত হয় না। Default DPI রাখাই নিরাপদ সূচনা।</li><li>দৈনিক ২৫টি সীমা local browser-এ; এটি server-level abuse protection নয়। Account, cloud sync, admin panel ও প্রকৃত AI-এর জন্য নিরাপদ backend প্রয়োজন।</li><li>এটি একটি অনানুষ্ঠানিক fan-made tool; Garena-র সঙ্গে অনুমোদিত সম্পর্ক নেই। কোনো cheat, aimbot বা game file পরিবর্তন করে না।</li></ul></section>
+
+<section class="card section" id="deviceDatabase">
+  <div class="head"><span class="num">04</span><h2>Device Reference Database</h2></div>
+  <p class="sub">Expanded searchable device catalogue plus custom-model support. Exact regional variants must be verified before hardware data is treated as confirmed.</p>
+  <div class="row">
+    <div><label for="deviceFilter">ফোন খুঁজুন</label><input id="deviceFilter" placeholder="Brand বা model লিখুন"></div>
+    <div><label for="deviceBrandFilter">Brand Filter</label><select id="deviceBrandFilter"><option value="">সব Brand</option></select></div>
+  </div>
+  <div class="line"><span>Database entries</span><b id="deviceCount">—</b></div>
+  <div class="tableWrap"><table class="dataTable"><thead><tr><th>Brand / Model</th><th>Reference hardware note</th><th>Data status</th></tr></thead><tbody id="deviceRows"></tbody></table></div>
+  <div class="notice">নিরাপত্তা ও নির্ভুলতার জন্য অজানা বা অঞ্চলভেদে পরিবর্তনশীল তথ্যকে Verified বলা হচ্ছে না। নতুন verified entry যোগ করার আগে নির্মাতার specification page বা নির্ভরযোগ্য পরীক্ষার প্রমাণ প্রয়োজন।</div>
+</section>
+
+<section class="card section" id="testingDatabase">
+  <div class="head"><span class="num">05</span><h2>Testing Database</h2></div>
+  <p class="sub">নিজের Training Ground পরীক্ষার ফলাফল সংরক্ষণ করো। এই সংস্করণে তথ্য এই ব্রাউজারেই থাকবে।</p>
+  <div class="formGrid">
+    <div><label for="testDevice">Device Model</label><input id="testDevice" placeholder="যেমন: Redmi 10"></div>
+    <div><label for="testGame">Game</label><select id="testGame"><option>Free Fire MAX</option><option>Free Fire</option></select></div>
+    <div><label for="testWeapon">Weapon</label><select id="testWeapon"><option>MP40</option><option>M1887</option><option>AK47</option><option>SCAR</option><option>XM8</option><option>AC80</option><option>Woodpecker</option><option>UMP</option><option>M590</option><option>Other / Mixed</option></select></div>
+    <div><label for="testDistance">Test distance</label><select id="testDistance"><option>Close</option><option>Medium</option><option>Long</option></select></div>
+    <div><label for="testGeneral">General</label><input id="testGeneral" type="number" min="0" max="200" placeholder="0–200"></div>
+    <div><label for="testRed">Red Dot</label><input id="testRed" type="number" min="0" max="200" placeholder="0–200"></div>
+    <div><label for="testOutcome">Test result</label><select id="testOutcome"><option value="good">Aim control ভালো</option><option value="over">Aim লক্ষ্য ছাড়িয়ে যায়</option><option value="under">Aim ধীর লাগে</option><option value="shaky">Aim কাঁপে</option><option value="mixed">মিশ্র ফল</option></select></div>
+    <div><label for="testFps">Stable FPS</label><select id="testFps"><option>Unknown</option><option>30</option><option>45</option><option>60</option><option>90</option></select></div>
+    <div><label for="testAttempts">মোট Headshot চেষ্টা (ঐচ্ছিক)</label><input id="testAttempts" type="number" min="1" max="500" inputmode="numeric" placeholder="যেমন: 30"></div>
+    <div><label for="testHeadshots">Headshot সফল (ঐচ্ছিক)</label><input id="testHeadshots" type="number" min="0" max="500" inputmode="numeric" placeholder="যেমন: 12"></div>
+    <div class="wide"><label for="testNotes">পরীক্ষার নোট</label><textarea id="testNotes" placeholder="কতবার পরীক্ষা করেছো, কী পরিবর্তন করেছো, ফল কেমন হয়েছে..."></textarea></div>
+  </div>
+  <button class="btn full" id="saveTest">SAVE TEST RESULT</button>
+  <div class="line"><span>Saved local test records</span><b id="testCount">0</b></div>
+  <div id="testList" class="hint">এখনো কোনো test result সংরক্ষণ করা হয়নি।</div>
+</section>
+
+<section class="card section" id="account">
+  <div class="head"><span class="num">06</span><h2>User Profile</h2></div>
+  <p class="sub">এটি শুধু এই browser-এর local profile। Login বাধ্যতামূলক নয়; backup/restore অথবা ঐচ্ছিক recovery-key sync ব্যবহার করা যাবে।</p>
+  <div class="formGrid">
+    <div><label for="profileName">Display name</label><input id="profileName" placeholder="তোমার নাম / Gamer ID"></div>
+    <div><label for="profileEmail">Email (optional)</label><input id="profileEmail" type="email" placeholder="তোমার email"></div>
+    <div class="wide"><label for="profileMainDevice">Main device</label><input id="profileMainDevice" placeholder="যেমন: Redmi 10"></div>
+  </div>
+  <button class="btn full" id="saveAccount">SAVE LOCAL PROFILE</button>
+  <div id="accountStatus" class="notice">Account status: Local profile only · Cloud login not connected.</div>
+</section>
+
+<section class="card section" id="feedback">
+  <div class="head"><span class="num">07</span><h2>Feedback System</h2></div>
+  <p class="sub">তোমার অভিজ্ঞতা জানাও। Feedback স্থানীয়ভাবে সংরক্ষিত হবে; অন্য ব্যবহারকারীর সঙ্গে এখনো share হবে না।</p>
+  <div class="formGrid">
+    <div><label for="feedbackDevice">Device</label><input id="feedbackDevice" placeholder="Phone model"></div>
+    <div><label for="feedbackGame">Game version</label><select id="feedbackGame"><option>Free Fire MAX</option><option>Free Fire</option></select></div>
+    <div><label for="feedbackRating">Recommendation rating</label><select id="feedbackRating"><option value="5">5 - খুব ভালো</option><option value="4">4 - ভালো</option><option value="3">3 - মাঝারি</option><option value="2">2 - ভালো হয়নি</option><option value="1">1 - খারাপ</option></select></div>
+    <div><label for="feedbackResult">Result</label><select id="feedbackResult"><option>Improved aim control</option><option>No noticeable change</option><option>Aim overshoots</option><option>Aim feels slow</option><option>Unstable / shaky</option></select></div>
+    <div><label for="feedbackVersion">Game version</label><input id="feedbackVersion" placeholder="Optional"></div>
+    <div><label for="feedbackAttempts">মোট চেষ্টা (ঐচ্ছিক)</label><input id="feedbackAttempts" type="number" min="1" max="500" placeholder="যেমন: 30"></div>
+    <div><label for="feedbackHeadshots">সফল Headshot (ঐচ্ছিক)</label><input id="feedbackHeadshots" type="number" min="0" max="500" placeholder="যেমন: 12"></div>
+    <div class="wide"><label for="feedbackMessage">Comment (শুধু এই browser-এ থাকবে)</label><textarea id="feedbackMessage" placeholder="ব্যক্তিগত তথ্য ছাড়া কী উন্নতি দরকার লিখো"></textarea></div>
+  </div>
+  <label class="fieldHelp" style="display:flex;gap:9px;align-items:flex-start;margin:12px 0"><input id="feedbackShareConsent" type="checkbox" style="width:auto;margin-top:3px"> আমি চাইলে এই checkbox টিক দিয়ে শুধু ফোনের মডেল, Game, rating, result, game version এবং ঐচ্ছিক মোট চেষ্টা/সফলতার সংখ্যা ওয়েবসাইটে পাঠাতে সম্মতি দিচ্ছি। নাম, email, Gamer ID বা comment পাঠানো হবে না। Backend চালু না থাকলে তথ্য শুধু এই browser-এ থাকবে।</label>
+  <button class="btn full" id="sendFeedback">SUBMIT FEEDBACK</button>
+  <div id="feedbackStatus" class="hint"></div>
+  <div class="line"><span>Saved feedback entries</span><b id="feedbackCount">0</b></div>
+</section>
+
+<section class="card section" id="cloudAi">
+  <div class="head"><span class="num">08</span><h2>AI & Cloud Integration Status</h2></div>
+  <div class="featureGrid">
+    <div class="featureCard"><h3>Calibration Engine</h3><span class="statePill stateReady">Active · Rule-based</span><p>বর্তমান rule-based starting logic এবং saved test-result ভিত্তিক ছোট ধাপের পরামর্শ। এটি machine-learning AI নয়।</p></div>
+    <div class="featureCard"><h3>Live AI API</h3><span class="statePill stateLocal">Server setup required</span><p>Screenshot Scanner-এর জন্য vision-capable model, server-side API key, origin allowlist এবং production rate limiting প্রয়োজন। API key HTML/Browser code-এ রাখা যাবে না।</p></div>
+    <div class="featureCard"><h3>Cloud Database</h3><span class="statePill stateLocal">Not connected</span><p>Supabase project, private table ও Netlify server environment variables প্রয়োজন।</p></div>
+    <div class="featureCard"><h3>Multi-device Sync</h3><span class="statePill stateLocal">Not connected</span><p>ঐচ্ছিক recovery key দিয়ে login ছাড়াই backup cloud-এ পাঠানো/ফেরত আনা যাবে; Supabase backend setup আবশ্যক।</p></div>
+  </div>
+  <div class="notice">এই V10 সংস্করণে local device catalogue, saved profile, test history, feedback এবং JSON backup/restore কাজ করে। Live AI ও cloud sync-এর backend scaffold প্যাকেজে আছে; এগুলো চালু করতে Netlify environment variables ও Supabase project configuration লাগবে।</div>
+  <button class="btn secondary full" id="exportData">DOWNLOAD LOCAL DATA BACKUP (JSON)</button>
+  <div class="section"><h3>Optional Multi-device Sync (No Login)</h3>
+  <p class="hint">প্রথম ডিভাইসে Recovery Key তৈরি করে নিরাপদে কপি রাখো। অন্য ডিভাইসে একই key বসিয়ে Upload/Download করো। Key হারালে vault ফেরত পাওয়া যাবে না। Backend setup না থাকলে এই অংশ কাজ করবে না।</p>
+  <label for="syncRecoveryKey">Private Recovery Key</label><input id="syncRecoveryKey" autocomplete="off" spellcheck="false" placeholder="Generate a key or paste your saved key">
+  <div class="row"><button class="btn secondary full" id="generateSyncKey" type="button">GENERATE RECOVERY KEY</button><button class="btn secondary full" id="uploadSync" type="button">UPLOAD BACKUP</button></div>
+  <button class="btn secondary full" id="downloadSync" type="button">DOWNLOAD CLOUD BACKUP</button>
+  <div id="syncStatus" class="hint" role="status" aria-live="polite"></div></div>
+  <div class="line"><span>Restore a backup from another browser/device</span><b>JSON</b></div>
+  <p class="hint">আগে ডাউনলোড করা BABU FF backup JSON নির্বাচন করলে saved profile, test history, local profile ও feedback এই browser-এ ফিরিয়ে আনা হবে। বর্তমান ডেটা merge হবে; একই entry পুনরাবৃত্তি ঠেকাতে ID/date/text মিলিয়ে দেখা হবে।</p>
+  <input id="importDataFile" type="file" accept="application/json,.json" aria-label="Choose BABU backup JSON" />
+  <button class="btn secondary full" id="importData">RESTORE BACKUP JSON</button>
+  <div id="importStatus" class="hint" role="status" aria-live="polite"></div>
+</section>
+
+<section class="card section" id="aboutSite">
+  <h2>About BABU FF MAX Sensitivity Lab</h2>
+  <p class="sub">BABU FF MAX Sensitivity Lab একটি স্বাধীন, বিনামূল্যের সহায়ক টুল। ফোনের তথ্য ও খেলোয়াড়ের পছন্দের ভিত্তিতে পরীক্ষার জন্য প্রাথমিক sensitivity profile, HUD guidance এবং calibration log সাজাতে সাহায্য করে।</p>
+  <p class="hint">এটি Garena বা Free Fire-এর অফিসিয়াল ওয়েবসাইট নয় এবং কোনো নির্দিষ্ট sensitivity-তে headshot বা জয়ের নিশ্চয়তা দেয় না।</p>
+</section>
+<section class="card section" id="disclaimer">
+  <h2>Disclaimer / গুরুত্বপূর্ণ ঘোষণা</h2>
+  <p class="sub">এই ওয়েবসাইটের sensitivity হলো পরীক্ষার জন্য প্রাথমিক অনুমান (starting estimate), নিশ্চিত সেরা সেটিংস নয়। একই ফোনের ভিন্ন variant, game update, স্থিতিশীল FPS, touch response, screen settings, weapon, distance এবং খেলোয়াড়ের অভ্যাসে ফল বদলাতে পারে।</p>
+  <p class="sub">Headshot, জয়, rank বৃদ্ধি, zero recoil বা নির্দিষ্ট performance নিশ্চিত করা হয় না। Training Ground-এ একই পরিস্থিতিতে পরীক্ষা করে একবারে একটি setting পরিবর্তন করো। এই সাইট Garena/Free Fire-এর অফিসিয়াল সেবা নয়।</p>
+  <p class="sub">ডিভাইসের তথ্যগুলো reference হিসেবে দেখানো হয়; প্রতিটি region/variant-এ যাচাই করা হয়েছে—এমন দাবি করা হচ্ছে না।</p>
+</section>
+<section class="card section" id="privacyNotice">
+  <h2>Privacy Policy ও Data Notice</h2>
+  <p class="sub">Saved settings, test record এবং feedback তোমার browser-এর local storage-এ থাকে। Feedback form-এ আলাদা সম্মতি না দিলে কোনো feedback server-এ পাঠানো হয় না। সম্মতি দিলে কেবল phone model, game, rating, result, game version ও ঐচ্ছিক attempts/headshots সংখ্যা পাঠানো হয়; নাম, email, Gamer ID বা free-text comment পাঠানো হয় না। Server endpoint চালু না থাকলে পাঠানো ব্যর্থ হবে এবং local copy থাকবে। Browser data মুছে ফেললে সংরক্ষিত তথ্য হারাতে পারো; তাই প্রয়োজন হলে JSON backup রাখো।</p>
+  <p class="sub">এই static build-এ AI, cloud sync বা advertising tracker স্বয়ংক্রিয়ভাবে সক্রিয় নয়। AI Phone Scanner কেবল তুমি ছবি বেছে নিয়ে সম্মতি দিয়ে Scan চাপলে চালু হবে; ছবি কনফিগার করা AI provider-এ পাঠানো হতে পারে এবং ওয়েবসাইটের নিজস্ব database-এ সংরক্ষণ করা হয় না। Local profile ও test history browser-এ থাকে; feedback কেবল আলাদা সম্মতি ও backend configuration থাকলে পাঠানো হয়। তুমি ঐচ্ছিক AI Advice ব্যবহার করলে নির্বাচিত device/game/sensitivity তথ্য configured AI provider-এ পাঠানো হবে। Recovery Key দিয়ে Cloud Sync ব্যবহার করলে backup তোমার configured Supabase database-এ সংরক্ষিত হবে; key-টি ব্যক্তিগত vault-এর প্রবেশাধিকার দেয়। Backup JSON/Recovery Key নিরাপদে রাখবে। বিজ্ঞাপন এখনো যুক্ত নয়। ব্যক্তিগত বা সংবেদনশীল তথ্য লিখবে না।</p>
+</section>
+<section class="card section" id="contactSite">
+  <h2>Contact ও Feedback</h2>
+  <p class="sub">সমস্যা, ভুল device specification বা উন্নয়নের পরামর্শ থাকলে ওয়েবসাইটের Feedback অংশে জানাতে পারো। Feedback ডিফল্টভাবে browser-এ থাকে। আলাদা consent checkbox টিক দিলে এবং server endpoint configure থাকলে সীমিত, non-identifying gameplay feedback সাইটে পাঠানো হবে।</p>
+</section>
+<div class="foot">BABU FF MAX SENSITIVITY LAB V10.6.2 · PLAYER FEEDBACK CALIBRATION LAB · Independent fan-made tool · No guaranteed headshots</div>
+</div>
+<script>
+const devices=[
+["Xiaomi","Redmi 10","Helio G88 · 90Hz (common variant)",90,4],
+["Xiaomi","Redmi Note 12","Variant-dependent specifications",120,6],
+["Xiaomi","Redmi Note 13","Variants differ; verify exact model",120,8],
+["Xiaomi","POCO X6 Pro","Dimensity 8300-Ultra · 120Hz",120,8],
+["Xiaomi","POCO M6 Pro","Variants differ; verify exact model",120,8],
+["Samsung","Galaxy A15","Display/chipset vary by region",90,6],
+["Samsung","Galaxy A25 5G","120Hz display (verify region)",120,8],
+["Samsung","Galaxy A35 5G","120Hz display",120,8],
+["Samsung","Galaxy A50","60Hz display",60,6],
+["Samsung","Galaxy S23","120Hz display",120,8],
+["Realme","Realme C55","90Hz display",90,6],
+["Realme","Realme 11 Pro","120Hz AMOLED",120,8],
+["OPPO","OPPO A78","Variant-dependent",90,8],
+["Vivo","Vivo Y27","Variant-dependent",60,6],
+["Infinix","Hot 30","90Hz display",90,8],
+["Infinix","Note 30","Variant-dependent",120,8],
+["Tecno","Spark 10","90Hz display",90,8],
+["Apple","iPhone 11","60Hz display",60,4],
+["Apple","iPhone 13","60Hz display",60,4],
+["Apple","iPhone 15 Pro","120Hz ProMotion",120,8],
+['Xiaomi','Redmi 9',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','Redmi 9A',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','Redmi 9C',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','Redmi 10C',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','Redmi 12',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','Redmi 12C',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','Redmi 13C',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','Redmi 13',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','Redmi Note 10',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','Redmi Note 10 Pro',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','Redmi Note 11',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','Redmi Note 11 Pro',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','Redmi Note 12 Pro',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','Redmi Note 13 Pro',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','Redmi Note 14',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','POCO C65',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','POCO C75',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','POCO X3 Pro',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','POCO X5 Pro',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','POCO X6',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','POCO F5',"Model listed; verify exact regional variant","unknown","unknown"],
+['Xiaomi','POCO F6',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy A05',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy A05s',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy A06',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy A12',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy A13',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy A14',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy A16',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy A22',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy A23',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy A24',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy A32',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy A33 5G',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy A34 5G',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy A54 5G',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy A55 5G',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy A56 5G',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy S21 FE',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy S22',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy S24',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy S24 Ultra',"Model listed; verify exact regional variant","unknown","unknown"],
+['Samsung','Galaxy S25',"Model listed; verify exact regional variant","unknown","unknown"],
+['Realme','C53',"Model listed; verify exact regional variant","unknown","unknown"],
+['Realme','C55',"Model listed; verify exact regional variant","unknown","unknown"],
+['Realme','C61',"Model listed; verify exact regional variant","unknown","unknown"],
+['Realme','C63',"Model listed; verify exact regional variant","unknown","unknown"],
+['Realme','C67',"Model listed; verify exact regional variant","unknown","unknown"],
+['Realme','Narzo 50',"Model listed; verify exact regional variant","unknown","unknown"],
+['Realme','Narzo 60',"Model listed; verify exact regional variant","unknown","unknown"],
+['Realme','Narzo 70',"Model listed; verify exact regional variant","unknown","unknown"],
+['Realme','GT Neo 3',"Model listed; verify exact regional variant","unknown","unknown"],
+['Realme','GT 6',"Model listed; verify exact regional variant","unknown","unknown"],
+['OPPO','A17',"Model listed; verify exact regional variant","unknown","unknown"],
+['OPPO','A18',"Model listed; verify exact regional variant","unknown","unknown"],
+['OPPO','A38',"Model listed; verify exact regional variant","unknown","unknown"],
+['OPPO','A58',"Model listed; verify exact regional variant","unknown","unknown"],
+['OPPO','A60',"Model listed; verify exact regional variant","unknown","unknown"],
+['OPPO','A78 5G',"Model listed; verify exact regional variant","unknown","unknown"],
+['OPPO','Reno 8',"Model listed; verify exact regional variant","unknown","unknown"],
+['OPPO','Reno 11',"Model listed; verify exact regional variant","unknown","unknown"],
+['Vivo','Y16',"Model listed; verify exact regional variant","unknown","unknown"],
+['Vivo','Y17s',"Model listed; verify exact regional variant","unknown","unknown"],
+['Vivo','Y21',"Model listed; verify exact regional variant","unknown","unknown"],
+['Vivo','Y22',"Model listed; verify exact regional variant","unknown","unknown"],
+['Vivo','Y27 5G',"Model listed; verify exact regional variant","unknown","unknown"],
+['Vivo','Y28',"Model listed; verify exact regional variant","unknown","unknown"],
+['Vivo','Y36',"Model listed; verify exact regional variant","unknown","unknown"],
+['Vivo','Y100',"Model listed; verify exact regional variant","unknown","unknown"],
+['Vivo','V29',"Model listed; verify exact regional variant","unknown","unknown"],
+['Vivo','V30',"Model listed; verify exact regional variant","unknown","unknown"],
+['Infinix','Smart 8',"Model listed; verify exact regional variant","unknown","unknown"],
+['Infinix','Smart 9',"Model listed; verify exact regional variant","unknown","unknown"],
+['Infinix','Hot 40i',"Model listed; verify exact regional variant","unknown","unknown"],
+['Infinix','Hot 40 Pro',"Model listed; verify exact regional variant","unknown","unknown"],
+['Infinix','Hot 50',"Model listed; verify exact regional variant","unknown","unknown"],
+['Infinix','Hot 50 Pro+',"Model listed; verify exact regional variant","unknown","unknown"],
+['Infinix','Note 40',"Model listed; verify exact regional variant","unknown","unknown"],
+['Infinix','Note 40 Pro',"Model listed; verify exact regional variant","unknown","unknown"],
+['Tecno','Spark 10C',"Model listed; verify exact regional variant","unknown","unknown"],
+['Tecno','Spark 20',"Model listed; verify exact regional variant","unknown","unknown"],
+['Tecno','Spark 20 Pro',"Model listed; verify exact regional variant","unknown","unknown"],
+['Tecno','Spark 30',"Model listed; verify exact regional variant","unknown","unknown"],
+['Tecno','Camon 20',"Model listed; verify exact regional variant","unknown","unknown"],
+['Tecno','Camon 30',"Model listed; verify exact regional variant","unknown","unknown"],
+['Tecno','Pova 5',"Model listed; verify exact regional variant","unknown","unknown"],
+['Tecno','Pova 6',"Model listed; verify exact regional variant","unknown","unknown"],
+['Apple','iPhone 8',"Model listed; verify exact regional variant","unknown","unknown"],
+['Apple','iPhone SE (2020)',"Model listed; verify exact regional variant","unknown","unknown"],
+['Apple','iPhone SE (2022)',"Model listed; verify exact regional variant","unknown","unknown"],
+['Apple','iPhone XR',"Model listed; verify exact regional variant","unknown","unknown"],
+['Apple','iPhone 12 mini',"Model listed; verify exact regional variant","unknown","unknown"],
+['Apple','iPhone 12 Pro',"Model listed; verify exact regional variant","unknown","unknown"],
+['Apple','iPhone 13 mini',"Model listed; verify exact regional variant","unknown","unknown"],
+['Apple','iPhone 13 Pro',"Model listed; verify exact regional variant","unknown","unknown"],
+['Apple','iPhone 14',"Model listed; verify exact regional variant","unknown","unknown"],
+['Apple','iPhone 14 Pro',"Model listed; verify exact regional variant","unknown","unknown"],
+['Apple','iPhone 15',"Model listed; verify exact regional variant","unknown","unknown"],
+['Apple','iPhone 15 Plus',"Model listed; verify exact regional variant","unknown","unknown"],
+['Apple','iPhone 16',"Model listed; verify exact regional variant","unknown","unknown"],
+['Apple','iPhone 16 Pro',"Model listed; verify exact regional variant","unknown","unknown"],
+['Google','Pixel 6',"Model listed; verify exact regional variant","unknown","unknown"],
+['Google','Pixel 7',"Model listed; verify exact regional variant","unknown","unknown"],
+['Google','Pixel 7a',"Model listed; verify exact regional variant","unknown","unknown"],
+['Google','Pixel 8',"Model listed; verify exact regional variant","unknown","unknown"],
+['Google','Pixel 8a',"Model listed; verify exact regional variant","unknown","unknown"],
+['Google','Pixel 9',"Model listed; verify exact regional variant","unknown","unknown"],
+['OnePlus','Nord CE 3 Lite',"Model listed; verify exact regional variant","unknown","unknown"],
+['OnePlus','Nord CE 4',"Model listed; verify exact regional variant","unknown","unknown"],
+['OnePlus','Nord 3',"Model listed; verify exact regional variant","unknown","unknown"],
+['OnePlus','11',"Model listed; verify exact regional variant","unknown","unknown"],
+['OnePlus','12',"Model listed; verify exact regional variant","unknown","unknown"],
+['Motorola','Moto G54',"Model listed; verify exact regional variant","unknown","unknown"],
+['Motorola','Moto G84',"Model listed; verify exact regional variant","unknown","unknown"],
+['Motorola','Edge 40 Neo',"Model listed; verify exact regional variant","unknown","unknown"],
+['Huawei','Nova 9',"Model listed; verify exact regional variant","unknown","unknown"],
+['Huawei','Nova 11',"Model listed; verify exact regional variant","unknown","unknown"]
+];
+const $=id=>document.getElementById(id);let selected=null,gameMode="BR Ranked",lastProfile="",lastVals=[];
+function speakWelcome(){if(!("speechSynthesis"in window))return; speechSynthesis.cancel();let u=new SpeechSynthesisUtterance("Welcome Babu Free Fire Sensitivity Generator");u.lang="en-US";u.rate=.88;u.pitch=1.05;speechSynthesis.speak(u)}
+$("startBtn").onclick=()=>{$("welcome").style.display="none"};
+const search=$("phone"),suggest=$("suggest");
+function pick(d){selected=d;search.value=d[1];suggest.style.display="none";$("selected").style.display="block";$("selected").textContent="Selected: "+d[0]+" "+d[1]+" · "+d[2];if(d[3]&&d[3]!=="unknown")$("hz").value=String(d[3]);if(d[4]&&d[4]!=="unknown")$("ram").value=String(d[4]);}
+function showMatches(q){suggest.innerHTML="";if(!q){suggest.style.display="none";return}devices.filter(d=>(d[0]+" "+d[1]).toLowerCase().includes(q.toLowerCase())).slice(0,8).forEach(d=>{let b=document.createElement("button");b.textContent=d[0]+" "+d[1]+" — "+d[2];b.onclick=()=>pick(d);suggest.appendChild(b)});let custom=document.createElement("button");custom.textContent='“'+q+'” — অমিল/নিজস্ব মডেল';custom.onclick=()=>{selected=null;search.value=q;suggest.style.display="none";$("selected").style.display="block";$("selected").textContent="Unlisted model: RAM ও refresh rate নিজে নির্বাচন করো; hardware তথ্য যাচাই করা হয়নি।"};suggest.appendChild(custom);suggest.style.display="block"}
+search.addEventListener("input",()=>{selected=null;$("selected").style.display="none";showMatches(search.value.trim())});document.addEventListener("click",e=>{if(!e.target.closest(".searchwrap"))suggest.style.display="none"});
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{document.querySelectorAll(".mode").forEach(x=>x.classList.remove("active"));b.classList.add("active");gameMode=b.dataset.mode});
+const today=()=>new Date().toISOString().slice(0,10);function usage(){try{let x=JSON.parse(localStorage.getItem("babu_usage")||"{}");return x.date===today()?x.count:0}catch(e){return 0}}function updateQuota(){let n=Math.max(0,25-usage());$("quota").textContent=n+" / 25 generations remaining today on this browser."; $("generate").disabled=n===0}function clamp(n){return Math.max(0,Math.min(200,Math.round(n)))}
+function showCalibrationInsight(model, game, weapon) {
+  const all = readV7(V7_KEYS.tests);
+  const familyMap = {smg:["MP40","UMP"], shotgun:["M1887","M590"], ar:["AK47","SCAR","XM8"], dmr:["AC80","Woodpecker"], sniper:["Other / Mixed"], mixed:["Other / Mixed"]};
+  const allowedWeapons = familyMap[weapon] || [weapon];
+  const matches = all.filter(t => String(t.device).trim().toLowerCase() === model.trim().toLowerCase() && t.game === game && allowedWeapons.includes(t.weapon)).slice(0, 12);
+  const box = $("calibrationInsight");
+  if (!box) return;
+  const measured = matches.filter(t => Number.isFinite(t.attempts) && t.attempts > 0 && Number.isFinite(t.headshots) && t.headshots >= 0 && t.headshots <= t.attempts);
+  let rateNote = "Headshot rate-এর তথ্য নেই; পরের পরীক্ষায় চাইলে চেষ্টা ও সফলতার সংখ্যা যোগ করো।";
+  if (measured.length) {
+    const attempts = measured.reduce((n,t)=>n+t.attempts,0), hits = measured.reduce((n,t)=>n+t.headshots,0);
+    rateNote = `${measured.length}টি পরীক্ষায় ${hits}/${attempts} সফলতা (${Math.round(hits/attempts*100)}%) — এটি শুধু তোমার দেওয়া test log, নিশ্চয়তা নয়।`;
+    const recent = measured.slice(0,3), prior = measured.slice(3,6);
+    if (recent.length === 3 && prior.length === 3) {
+      const pct = a => a.reduce((n,t)=>n+t.headshots,0)/Math.max(1,a.reduce((n,t)=>n+t.attempts,0))*100;
+      const diff = Math.round(pct(recent)-pct(prior));
+      rateNote += diff > 0 ? ` সাম্প্রতিক ৩টি পরীক্ষায় আগের ৩টির তুলনায় ${diff} percentage point বেশি।` : diff < 0 ? ` সাম্প্রতিক ৩টি পরীক্ষায় আগের ৩টির তুলনায় ${Math.abs(diff)} percentage point কম।` : " সাম্প্রতিক ও আগের পরীক্ষার হার সমান।";
+    }
+  }
+  if (matches.length < 3) {
+    box.textContent = `V10.6 Calibration Insight: এই ফোন/গেম/অস্ত্রের জন্য ${matches.length}টি সংরক্ষিত পরীক্ষা আছে। নির্ভরযোগ্য trend দেখতে একই পরিবেশে আরও পরীক্ষা দরকার। ${rateNote}`;
+    return;
+  }
+  const counts = {over:0, under:0, shaky:0, good:0, mixed:0};
+  matches.forEach(t => { if (Object.prototype.hasOwnProperty.call(counts, t.outcome)) counts[t.outcome]++; });
+  const ranked = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  const [outcome, count] = ranked[0];
+  if (count < 2 || ranked[0][1] === ranked[1][1]) {
+    box.textContent = `V10.6 Calibration Insight: ${matches.length}টি পরীক্ষায় control-এর ফল মিশ্র। একই পরিস্থিতিতে আরও পরীক্ষা করো; headshot rate একা sensitivity পরিবর্তনের কারণ নয়। ${rateNote}`;
+  } else {
+    const advice = {over:"Aim বারবার লক্ষ্য ছাড়ালে General/Red Dot অল্প কমিয়ে একবারে একটি মান পরীক্ষা করো।", under:"Aim ধীর লাগলে General/Red Dot অল্প বাড়িয়ে একবারে একটি মান পরীক্ষা করো।", shaky:"Aim কাঁপলে sensitivity না বাড়িয়ে স্থির FPS, touch ও fire-button control যাচাই করো।", good:"সাম্প্রতিক পরীক্ষায় control ভালো—বর্তমান মান অপরিবর্তিত রেখে আরও যাচাই করো।", mixed:"ফল মিশ্র—একই দূরত্ব ও অস্ত্র দিয়ে পুনরায় পরীক্ষা করো।"};
+    box.textContent = `V10.6 Calibration Insight: ${matches.length}টি পরীক্ষার মধ্যে ${count}টিতে “${outcome}” ফল। ${advice[outcome]} ${rateNote}`;
+  }
+}
+
+function renderPhoneOptimization(model, brand, hz, dpi, dpiCustom) {
+ const b=(brand||'').toLowerCase();
+ const name=(model||'').toLowerCase();
+ let maker='Android', path='Settings → Special features / Game mode (যদি থাকে)', cards=[];
+ if (b==='apple' || name.includes('iphone')) {
+   maker='iPhone / iOS'; path='Settings → Focus / Game Mode (supported iOS version ও game অনুযায়ী)';
+   cards=[['Display','Settings → Display & Brightness → Display Zoom. Default/Standard দিয়ে শুরু করো; Accessibility touch settings অকারণে বদলাবে না।'],['Performance','Low Power Mode বন্ধ রেখে পরীক্ষা করো; ফোন গরম হলে বিরতি নাও। iPhone-এ Android DPI/Smallest width নেই।'],['Notifications','Focus ব্যবহার করে অপ্রয়োজনীয় notification কমাও; জরুরি যোগাযোগের অনুমতি রেখে দাও।']];
+ } else if (b==='xiaomi' || name.includes('redmi') || name.includes('poco')) {
+   maker='Xiaomi / Redmi / POCO'; path='Security app → Game Turbo → Free Fire MAX যোগ করো (মেনু version অনুযায়ী ভিন্ন হতে পারে)';
+   cards=[['Game Turbo','Security → Game Turbo-তে game যোগ করো। Touch enhancement থাকলে default/মাঝারি দিয়ে শুরু করো; extreme boost নয়।'],['Display','Settings → Display → Refresh rate-এ supported stable rate বেছে নাও। Display size/Font size default রাখো।'],['Battery','Settings → Battery-তে Battery Saver বন্ধ রেখে game চালাও; background app restriction শুধু অপ্রয়োজনীয় app-এ দাও।']];
+ } else if (b==='samsung' || name.includes('galaxy')) {
+   maker='Samsung One UI'; path='Gaming Hub / Game Booster → Game optimization';
+   cards=[['Game Booster','Gaming Hub থেকে game চালাও; Game Booster-এ Performance/Standard profile উপলব্ধ থাকলে stable option বেছে নাও।'],['Display','Settings → Display → Motion smoothness-এ supported stable option বেছে নাও; Screen zoom default রাখো।'],['Battery','Power saving বন্ধ রেখে পরীক্ষা করো; background limits শুধু অপ্রয়োজনীয় app-এর জন্য।']];
+ } else if (b==='realme' || name.includes('realme')) {
+   maker='realme UI'; path='Game Space / Games → Free Fire MAX → performance settings';
+   cards=[['Game Space','Game Space-এ game যোগ করো; Balanced/Pro Gamer mode থাকলে ফোন ঠান্ডা ও stable FPS অনুযায়ী বেছে নাও।'],['Display','Settings → Display & Brightness → Screen refresh rate; supported stable rate ব্যবহার করো।'],['Battery','Power Saving বন্ধ রাখো; অপ্রয়োজনীয় background download pause করো।']];
+ } else if (b==='oppo' || name.includes('oppo')) {
+   maker='OPPO ColorOS'; path='Games app / Game Space → game tools';
+   cards=[['Game tools','Games/Game Space-এ Free Fire MAX যোগ করো; balanced performance দিয়ে শুরু করো।'],['Display','Settings → Display & Brightness → Screen refresh rate; default display scaling রাখো।'],['Battery','Power Saving বন্ধ রাখো; ফোন গরম হলে performance mode বন্ধ করে বিরতি নাও।']];
+ } else if (b==='vivo' || name.includes('vivo') || name.includes('iqoo')) {
+   maker='vivo / iQOO'; path='Ultra Game Mode / Game Assistant → supported game settings';
+   cards=[['Game mode','Ultra Game Mode/Game Assistant-এ game যোগ করো; supported performance mode ব্যবহার করো।'],['Display','Settings → Display & Brightness → Screen refresh rate; stable supported option বেছে নাও।'],['Battery','Battery Saver বন্ধ রেখে পরীক্ষা করো; অপ্রয়োজনীয় background task বন্ধ করো।']];
+ } else if (b==='infinix' || name.includes('infinix')) {
+   maker='Infinix XOS'; path='XArena / Game Mode → game settings';
+   cards=[['XArena','XArena/Game Mode-এ Free Fire MAX যোগ করো; balanced performance ব্যবহার করো।'],['Display','Settings → Display → Refresh rate-এ supported stable rate বেছে নাও।'],['Battery','Battery Saver বন্ধ রাখো; ফোন গরম হলে বিরতি নাও।']];
+ } else if (b==='tecno' || name.includes('tecno')) {
+   maker='TECNO HiOS'; path='Game Space / Game Mode → game settings';
+   cards=[['Game Space','Game Space-এ game যোগ করো; touch/notification tools প্রয়োজনমতো ব্যবহার করো।'],['Display','Settings → Display → Refresh rate; stable supported rate বেছে নাও।'],['Battery','Power Saving বন্ধ রেখে পরীক্ষা করো; background download বন্ধ রাখো।']];
+ } else {
+   cards=[['Game Mode','Settings-এ Game Mode/Game Space/Game Booster খুঁজে game যোগ করো; না থাকলে এই ধাপ বাদ দাও।'],['Display','Settings → Display থেকে supported stable refresh rate বেছে নাও; Display size default রাখো।'],['Battery','Battery Saver বন্ধ রেখে পরীক্ষা করো; অপ্রয়োজনীয় background app বন্ধ করো।']];
+ }
+ $('oemGameMode').textContent=path;
+ $('phoneOptimizationCards').innerHTML=cards.map(c=>`<div class="featureCard"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+ $('dpiAdvice').textContent=(dpi==='unknown'||dpi==='')?'Default / Unknown — factory value রাখো':(dpi==='other'?(dpiCustom?'তোমার দেওয়া বর্তমান মান: '+dpiCustom+' dpi · শুধু reference':'Custom মান দেওয়া হয়নি · factory value রাখো'):'তোমার বর্তমান রেকর্ড: '+dpi+' dpi · এটিকে target হিসেবে নয়, শুধু reference হিসেবে ধরো');
+ $('dpiSafety').textContent='DPI / Display Density: '+maker+'-এ factory/default scaling দিয়ে শুরু করো। Display density touch sampling rate বাড়ায় না; তাই এই tool কোনো unverified “perfect DPI” বানিয়ে দিচ্ছে না।';
+}
+
+function makeProfile(){
+ let model=search.value.trim();if(!model){search.focus();return false}
+ const game=$("game").value,ram=+$("ram").value,hz=$("hz").value,fps=$("fps").value,
+ fingers=+$("fingers").value,style=$("style").value,goal=$("goal").value,feel=$("feel").value;
+ const weapon=$("weapon").value,gyro=$("gyro").value,distance=$("distance").value,
+ touchFeel=$("touchFeel").value,resolution=$("resolution").value,variant=$("variant").value.trim();
+ const dpi=$("dpi") ? $("dpi").value : "unknown";
+ const dpiNote=$("dpiNote") ? $("dpiNote").value.trim() : "";
+ const dpiCustomRaw=$("dpiCustom") ? $("dpiCustom").value.trim() : "";
+ const dpiCustom=(dpiCustomRaw!=="" && Number.isFinite(+dpiCustomRaw) && +dpiCustomRaw>=100 && +dpiCustomRaw<=1000) ? Math.round(+dpiCustomRaw) : null;
+ if(dpi==="other" && dpiCustomRaw!=="" && dpiCustom===null){ $("dpiCustom").focus(); alert("Custom DPI 100 থেকে 1000-এর মধ্যে লিখো, অথবা ফাঁকা রাখো।"); return false; }
+ const cg=$("currentGeneral").value.trim(),cr=$("currentRed").value.trim();
+ const clamp=n=>Math.max(0,Math.min(200,Math.round(n)));
+ let general,red;
+ let hasCurrent=cg!==""&&Number.isFinite(+cg)&&+cg>=0&&+cg<=200;
+ let hasRed=cr!==""&&Number.isFinite(+cr)&&+cr>=0&&+cr<=200;
+ // If the player supplied current settings, recommend small, testable changes rather than inventing a new "perfect" value.
+ if(hasCurrent){
+   general=+cg;
+   if(feel==="over"||touchFeel==="fast") general-=3;
+   if(feel==="under"||touchFeel==="slow") general+=3;
+   if(feel==="shaky") general-=2;
+   if(distance==="close") general+=1;
+   if(distance==="long") general-=1;
+ }else{
+   general=165;
+   if(hz==="60")general-=2;else if(hz==="120"||hz==="144")general+=1;
+   if(ram<=3)general-=1;else if(ram>=8)general+=1;
+   if(fps==="30")general-=3;else if(fps==="45")general-=1;
+   if(fingers===2)general+=2;else if(fingers>=4)general-=1;
+   if(style==="rush"||distance==="close")general+=2;
+   if(style==="sniper"||distance==="long")general-=3;
+   if(goal==="scope")general-=2;
+   if(feel==="over"||touchFeel==="fast")general-=4;
+   if(feel==="under"||touchFeel==="slow")general+=4;
+   if(feel==="shaky")general-=3;
+ }
+ general=clamp(general);
+ if(hasRed){red=+cr;if(feel==="over"||touchFeel==="fast")red=clamp(red-3);else if(feel==="under"||touchFeel==="slow")red=clamp(red+3);else if(feel==="shaky")red=clamp(red-2)}
+ else red=clamp(general-(distance==="long"?14:9));
+ // Conservative local calibration: use repeated results for the same phone/game/weapon family only.
+ const familyMap={smg:["MP40","UMP"],shotgun:["M1887","M590"],ar:["AK47","SCAR","XM8"],dmr:["AC80","Woodpecker"],sniper:["Other / Mixed"],mixed:["Other / Mixed"]};
+ const familyTests=readV7(V7_KEYS.tests).filter(t=>String(t.device).trim().toLowerCase()===model.toLowerCase() && t.game===game && (familyMap[weapon]||[]).includes(t.weapon)).slice(0,20);
+ let calibrationApplied="none";
+ if(familyTests.length>=5){
+   const counts={over:0,under:0,shaky:0,good:0,mixed:0};
+   familyTests.forEach(t=>{if(Object.prototype.hasOwnProperty.call(counts,t.outcome))counts[t.outcome]++;});
+   const ranked=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+   if(ranked[0][1]/familyTests.length>=0.6 && ranked[0][0]==="over"){general=clamp(general-2);red=clamp(red-2);calibrationApplied="over";}
+   else if(ranked[0][1]/familyTests.length>=0.6 && ranked[0][0]==="under"){general=clamp(general+2);red=clamp(red+2);calibrationApplied="under";}
+ }
+ let two=clamp(red-(weapon==="sniper"||weapon==="dmr"?12:18));
+ let four=clamp(two-(weapon==="sniper"||weapon==="dmr"?18:20));
+ let sniper=clamp(four-35);
+ let free=110;
+ // Scope/gyro preferences are deliberately small nudges, not device-specific claims.
+ if(gyro==="on"||gyro==="scope"){two=clamp(two-2);four=clamp(four-2);sniper=clamp(sniper-2)}
+ if(weapon==="shotgun"||weapon==="smg"){general=clamp(general+1);red=clamp(red+1)}
+ const vals=[["General",general],["Red Dot",red],["2x Scope",two],["4x Scope",four],["Sniper Scope",sniper],["Free Look",free]];
+ lastVals=vals;
+ const hzLabel=hz==="unknown"?"Unknown":hz+"Hz";
+ $("resultName").textContent=model;
+ $("meta").textContent=game+" · "+(selected?selected[0]+" · ":"")+(variant?variant+" · ":"")+ram+"GB RAM · "+hzLabel+" · "+fingers+" Finger · "+style;
+ const dpiDisplay=(dpi==="unknown"?"Default / Unknown":dpi==="other"?(dpiCustom!==null?dpiCustom+" dpi (user-entered)":"Custom / not entered"):dpi+" dpi");
+ $("dpiOut").textContent=dpiDisplay+(dpiNote?" · "+dpiNote:"");
+ $("values").innerHTML=vals.map(v=>'<div class="val"><span>'+v[0]+'</span><strong>'+v[1]+'</strong><div class="meter"><i style="width:'+v[1]/2+'%"></i></div></div>').join("");
+ $("fire").textContent=(fingers===2?48:fingers===3?50:fingers===4?52:54)+"%";
+ $("modeOut").textContent=gameMode;
+ $("hudFinger").textContent=fingers+" Finger";$("fireHud").textContent=$("fire").textContent;
+ $("hudCode").textContent="গেমের ভিতরে Save/Share থেকে আসল কোড তৈরি করো";
+ const hudTips={
+  2:"2 Finger: বাম thumb—movement; ডান thumb—aim, fire ও action। Fire button ডান পাশে আরামদায়ক জায়গায় রাখো।",
+  3:"3 Finger: বাম thumb—movement; বাম তর্জনী—fire; ডান thumb—aim ও jump/crouch।",
+  4:"4 Finger: দুই thumb—movement ও aim; দুই তর্জনী—fire এবং scope/utility।",
+  6:"6 Finger: advanced claw layout; দুই thumb—movement/aim, দুই তর্জনী ও দুই মধ্যমা—fire/scope/utility ভাগ করে। স্ক্রিনে চাপ অস্বস্তিকর হলে 3/4 finger বেছে নাও।"
+ };
+ $("hudGuide").textContent=hudTips[fingers];
+ $("phoneRefresh").textContent=hz==="unknown"?"ফোনের Display Settings-এ যাচাই করো":hz+" Hz (স্থিতিশীল থাকলে)";
+ renderPhoneOptimization(model, selected?selected[0]:"", hz, dpi, dpiCustom);
+ let confidence="Needs testing — প্রাথমিক অনুমান";
+ if(hasCurrent && feel!=="neutral" && touchFeel!=="unknown") confidence="Personalized adjustment — Training Ground-এ যাচাই করো";
+ if(calibrationApplied!=="none") confidence="Repeated local test-informed small adjustment — আবার Training Ground-এ যাচাই করো";
+ $("confidence").textContent=confidence;
+ const weaponNames={mixed:"Mixed",smg:"SMG",shotgun:"Shotgun",ar:"AR",dmr:"DMR",sniper:"Sniper"};
+ const weaponNotes={
+  mixed:"একাধিক অস্ত্র; এক সেটিং সব অস্ত্রে সমান হবে না",
+  smg:"দ্রুত close-range tracking পরীক্ষা করো",
+  shotgun:"স্বল্প swipe ও fire-button comfort পরীক্ষা করো",
+  ar:"মাঝারি দূরত্বে Red Dot/2x আলাদা পরীক্ষা করো",
+  dmr:"tap-fire ও 2x/4x control আলাদা পরীক্ষা করো",
+  sniper:"scope stability ও ধীর drag আলাদা পরীক্ষা করো"
+ };
+ $("weaponNote").textContent=weaponNotes[weapon];
+ $("caveat").textContent="এটি "+game+"-এর পরীক্ষাযোগ্য starting estimate; কোনো ফোনের নিশ্চিত/সেরা মান নয়। ফোনের মডেল, exact variant, FPS, touch response, গেম আপডেট এবং তোমার swipe-এর ফল দিয়ে Training Ground-এ যাচাই করে বদলাও।";
+ $("empty").style.display="none";$("results").style.display="block"; showCalibrationInsight(model, game, weapon);
+ if ($("testDevice")) { $("testDevice").value=model; $("testGame").value=game; $("testGeneral").value=general; $("testRed").value=red; $("feedbackDevice").value=model; $("feedbackGame").value=game; }
+  lastProfile="BABU FF SENSITIVITY CALIBRATION PROFILE\nGame: "+game+"\nPhone: "+model+"\nVariant: "+(variant||"Not supplied")+"\nMode: "+gameMode+"\nRAM: "+ram+"GB | Refresh: "+hzLabel+" | FPS: "+fps+"\nResolution: "+resolution+" | Gyro: "+gyro+"\nDisplay density: "+(dpi==="unknown"?"Default/Unknown":dpi==="other"?(dpiCustom!==null?dpiCustom+" dpi":"Custom/Not entered"):dpi+" dpi")+(dpiNote?" ("+dpiNote+")":"")+"\nFinger layout: "+fingers+" | Weapon: "+weaponNames[weapon]+"\n"+vals.map(v=>v[0]+": "+v[1]).join("\n")+"\nFire button starting point: "+$("fire").textContent+"\nConfidence: "+confidence+"\nHUD share code: create/export inside the selected game; this website cannot invent a valid code.\nNote: test one change at a time in Training Ground; these are not guaranteed perfect settings.";
+ return true
+}
+$("generate").onclick=()=>{if(usage()>=25)return;if(makeProfile()){let n=usage()+1;localStorage.setItem("babu_usage",JSON.stringify({date:today(),count:n}));updateQuota()}};
+async function copyTextSafe(text) {
+  if (!text) return false;
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch (_) {}
+  const area=document.createElement("textarea"); area.value=text; area.setAttribute("readonly","");
+  area.style.position="fixed"; area.style.opacity="0"; document.body.appendChild(area); area.select();
+  let ok=false; try { ok=document.execCommand("copy"); } catch (_) { ok=false; }
+  area.remove(); return ok;
+}
+$("copy").onclick=async()=>{$("copyStatus").textContent=await copyTextSafe(lastProfile)?"Profile copied.":"Copy হয়নি—Profile text নির্বাচন করে manual copy করো।"};
+function getSaved(){try{return JSON.parse(localStorage.getItem("babu_saved")||"[]")}catch(e){return []}}
+function renderSaved(){let list=getSaved();$("savedList").innerHTML="";if(!list.length){$("savedList").textContent="এখনো কোনো Profile সংরক্ষণ করা হয়নি।";return}list.forEach((p,i)=>{let d=document.createElement("div");d.className="savedItem";let s=document.createElement("span");s.textContent=p.name+" · "+p.date;let b=document.createElement("button");b.className="smallbtn";b.textContent="COPY";b.onclick=async()=>{const ok=await copyTextSafe(p.text);$("copyStatus").textContent=ok?"Saved profile copied.":"Copy unavailable; manual copy প্রয়োজন।"};d.append(s,b);$("savedList").append(d)})}
+$("save").onclick=()=>{if(!lastProfile)return;let a=getSaved();a.unshift({name:$("resultName").textContent,date:new Date().toLocaleDateString(),text:lastProfile});localStorage.setItem("babu_saved",JSON.stringify(a.slice(0,20)));renderSaved();$("copyStatus").textContent="এই ব্রাউজারে Profile সংরক্ষিত হয়েছে।"};
+$("download").onclick=()=>{if(!lastProfile)return;let blob=new Blob([lastProfile],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="babu-ff-max-profile.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+
+// ===== V10.4: Expanded local device catalogue, test log, profile, feedback and export =====
+const V7_KEYS = {
+  tests: "babu_v5_tests",
+  profile: "babu_v5_profile",
+  feedback: "babu_v5_feedback"
+};
+function readV7(key) {
+  try { const value = JSON.parse(localStorage.getItem(key) || "[]"); return value; }
+  catch (_) { return []; }
+}
+function writeV7(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch (_) { return false; }
+}
+function safeText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function renderDeviceDatabase() {
+  const body = $("deviceRows");
+  if (!body) return;
+  const q = ($("deviceFilter").value || "").trim().toLowerCase();
+  const brand = $("deviceBrandFilter").value;
+  const rows = devices.filter(d => (!brand || d[0] === brand) && (!q || (d[0]+" "+d[1]+" "+d[2]).toLowerCase().includes(q)));
+  body.innerHTML = rows.map(d => `<tr><td><b>${safeText(d[0])}</b><br>${safeText(d[1])}</td><td>${safeText(d[2])}</td><td><span class="statePill stateLocal">Reference · verify variant</span></td></tr>`).join("");
+  $("deviceCount").textContent = rows.length + " shown / " + devices.length + " entries";
+}
+function renderTests() {
+  const tests = readV7(V7_KEYS.tests);
+  $("testCount").textContent = tests.length;
+  $("testList").innerHTML = tests.length ? tests.slice(0,12).map((t,i) => {
+    const rate = Number.isFinite(t.attempts) && t.attempts > 0 && Number.isFinite(t.headshots) ? ` · Headshot ${t.headshots}/${t.attempts} (${Math.round(t.headshots/t.attempts*100)}%)` : "";
+    return `<div class="savedItem"><span><b>${safeText(t.device)}</b> · ${safeText(t.game || "Game not recorded")} · ${safeText(t.weapon)} · G${safeText(t.general)} / R${safeText(t.red)}<br><span class="hint">${safeText(t.outcome)}${rate} · ${safeText(t.date)}</span></span><button class="smallbtn" data-test-delete="${i}">DELETE</button></div>`;
+  }).join("") : "এখনো কোনো test result সংরক্ষণ করা হয়নি।";
+  $("testList").querySelectorAll("[data-test-delete]").forEach(btn => btn.onclick = () => {
+    const list = readV7(V7_KEYS.tests); list.splice(Number(btn.dataset.testDelete),1); writeV7(V7_KEYS.tests,list); renderTests();
+  });
+}
+function renderFeedbackCount() { $("feedbackCount").textContent = readV7(V7_KEYS.feedback).length; }
+function restoreLocalProfile() {
+  const p = readV7(V7_KEYS.profile);
+  if (p && !Array.isArray(p)) {
+    $("profileName").value = p.name || "";
+    $("profileEmail").value = p.email || "";
+    $("profileMainDevice").value = p.device || "";
+    $("accountStatus").textContent = "Local profile loaded · Cloud login not connected.";
+  }
+}
+function saveNumericTest() {
+  const device = $("testDevice").value.trim() || $("phone").value.trim();
+  const general = $("testGeneral").value, red = $("testRed").value;
+  const attemptsRaw = $("testAttempts").value.trim(), headshotsRaw = $("testHeadshots").value.trim();
+  if (!device || general === "" || red === "" || +general < 0 || +general > 200 || +red < 0 || +red > 200) {
+    alert("Device, General (0–200) এবং Red Dot (0–200) সঠিকভাবে পূরণ করো।"); return;
+  }
+  let attempts = null, headshots = null;
+  if (attemptsRaw !== "" || headshotsRaw !== "") {
+    attempts = Number(attemptsRaw); headshots = Number(headshotsRaw);
+    if (!Number.isInteger(attempts) || attempts < 1 || attempts > 500 || !Number.isInteger(headshots) || headshots < 0 || headshots > attempts) {
+      alert("Headshot চেষ্টা 1–500 এবং সফল Headshot 0 থেকে মোট চেষ্টার সংখ্যার মধ্যে লিখো।"); return;
+    }
+  }
+  const list = readV7(V7_KEYS.tests);
+  list.unshift({device, game:$("testGame").value, weapon:$("testWeapon").value,
+    distance:$("testDistance").value, general:Number(general), red:Number(red),
+    outcome:$("testOutcome").value, fps:$("testFps").value, attempts, headshots,
+    notes:$("testNotes").value.trim(), date:new Date().toLocaleString()});
+  if (!writeV7(V7_KEYS.tests,list.slice(0,200))) { alert("Browser storage পূর্ণ হতে পারে।"); return; }
+  $("testNotes").value = ""; $("testAttempts").value = ""; $("testHeadshots").value = ""; renderTests();
+}
+function saveLocalProfile() {
+  const p = {name:$("profileName").value.trim(),email:$("profileEmail").value.trim(),device:$("profileMainDevice").value.trim(),updatedAt:new Date().toISOString()};
+  if (!p.name && !p.device) { alert("Display name অথবা Main device লিখো।"); return; }
+  if (!writeV7(V7_KEYS.profile,p)) { alert("Profile সংরক্ষণ করা যায়নি।"); return; }
+  $("accountStatus").textContent = "Local profile saved on this browser · Cloud login not connected.";
+}
+async function saveLocalFeedback() {
+  const device = $("feedbackDevice").value.trim() || $("phone").value.trim();
+  if (!device) { alert("Feedback দেওয়ার আগে Device Model লিখো।"); return; }
+  const attemptsRaw = $("feedbackAttempts").value.trim(), headshotsRaw = $("feedbackHeadshots").value.trim();
+  let attempts = null, headshots = null;
+  if (attemptsRaw !== "" || headshotsRaw !== "") {
+    attempts = Number(attemptsRaw); headshots = Number(headshotsRaw);
+    if (!Number.isInteger(attempts) || attempts < 1 || attempts > 500 || !Number.isInteger(headshots) || headshots < 0 || headshots > attempts) {
+      alert("মোট চেষ্টা 1–500 এবং সফল Headshot 0 থেকে মোট চেষ্টার সংখ্যার মধ্যে লিখো।"); return;
+    }
+  }
+  const entry = {device,game:$("feedbackGame").value,rating:Number($("feedbackRating").value),result:$("feedbackResult").value,gameVersion:$("feedbackVersion").value.trim(),attempts,headshots,message:$("feedbackMessage").value.trim(),date:new Date().toLocaleString()};
+  const list = readV7(V7_KEYS.feedback); list.unshift(entry);
+  if (!writeV7(V7_KEYS.feedback,list.slice(0,300))) { alert("Feedback সংরক্ষণ করা যায়নি।"); return; }
+  $("feedbackMessage").value = ""; renderFeedbackCount();
+  const status = $("feedbackStatus");
+  if (!$("feedbackShareConsent").checked) {
+    status.textContent = "Feedback শুধু এই browser-এ সংরক্ষিত হয়েছে। ওয়েবসাইটে পাঠানো হয়নি।"; return;
+  }
+  status.textContent = "সম্মতিসহ সাধারণ test তথ্য পাঠানো হচ্ছে…";
+  try {
+    const response = await fetch('/.netlify/functions/feedback', {method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({device,game:entry.game,rating:entry.rating,result:entry.result,gameVersion:entry.gameVersion,attempts,headshots})});
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Feedback endpoint unavailable');
+    status.textContent = "ধন্যবাদ! সাধারণ feedback ওয়েবসাইটে পৌঁছেছে। নাম, email বা comment পাঠানো হয়নি।";
+    $("feedbackShareConsent").checked = false;
+  } catch (e) {
+    status.textContent = "Feedback এই browser-এ সংরক্ষিত হয়েছে, কিন্তু ওয়েবসাইটে পাঠানো যায়নি। Backend configure করা আছে কি না পরীক্ষা করতে হবে।";
+  }
+}
+function buildExportData() {
+  return {
+    product:"BABU FF MAX SENSITIVITY LAB",
+    version:"V10",
+    exportedAt:new Date().toISOString(),
+    savedProfiles:getSaved(),
+    tests:readV7(V7_KEYS.tests),
+    localProfile:readV7(V7_KEYS.profile),
+    feedback:readV7(V7_KEYS.feedback),
+    note:"Local browser backup. Cloud sync and live AI require the optional server setup."
+  };
+}
+function downloadJsonBackup(data, filename) {
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url = URL.createObjectURL(blob), a=document.createElement("a");
+  a.href=url; a.download=filename; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function exportV7Data() { downloadJsonBackup(buildExportData(),"babu-ff-v10-local-backup.json"); }
+async function generateSyncKey() {
+  if (!window.crypto?.getRandomValues) { $("syncStatus").textContent="এই browser-এ secure key generation পাওয়া যাচ্ছে না।"; return; }
+  const bytes=new Uint8Array(32); window.crypto.getRandomValues(bytes);
+  $("syncRecoveryKey").value=Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+  $("syncStatus").textContent="নতুন Recovery Key তৈরি হয়েছে। এখনই কপি করে নিরাপদে রাখো; পরে আর দেখানো হবে না যদি হারিয়ে যায়।";
+}
+async function uploadCloudBackup() {
+  const key=$("syncRecoveryKey").value.trim();
+  if (!/^[A-Za-z0-9_-]{40,100}$/.test(key)) { $("syncStatus").textContent="সঠিক Recovery Key তৈরি বা paste করো।"; return; }
+  $("syncStatus").textContent="Cloud backup পাঠানো হচ্ছে…";
+  try {
+    const response=await fetch('/.netlify/functions/sync',{method:'PUT',headers:{'content-type':'application/json','x-sync-recovery-key':key},body:JSON.stringify({payload:buildExportData()})});
+    const result=await response.json();
+    if(!response.ok) throw new Error(result.error||'Sync failed');
+    $("syncStatus").textContent="Cloud backup সংরক্ষিত হয়েছে। অন্য device-এ একই Recovery Key ব্যবহার করো।";
+  } catch(e) { $("syncStatus").textContent="Cloud sync হয়নি: "+(e.message||'Backend configured নয়।'); }
+}
+async function downloadCloudBackup() {
+  const key=$("syncRecoveryKey").value.trim();
+  if (!/^[A-Za-z0-9_-]{40,100}$/.test(key)) { $("syncStatus").textContent="সঠিক Recovery Key তৈরি বা paste করো।"; return; }
+  $("syncStatus").textContent="Cloud backup খোঁজা হচ্ছে…";
+  try {
+    const response=await fetch('/.netlify/functions/sync',{headers:{'x-sync-recovery-key':key}});
+    const result=await response.json();
+    if(!response.ok) throw new Error(result.error||'Sync failed');
+    if(!result.payload) { $("syncStatus").textContent="এই Recovery Key-এর জন্য কোনো backup পাওয়া যায়নি।"; return; }
+    if(result.payload.product!=="BABU FF MAX SENSITIVITY LAB") throw new Error('Backup format mismatch');
+    downloadJsonBackup(result.payload,'babu-ff-v10-cloud-backup.json');
+    $("syncStatus").textContent="Cloud backup ডাউনলোড হয়েছে। Import/Restore Backup JSON অংশে ফাইলটি restore করো।";
+  } catch(e) { $("syncStatus").textContent="Cloud backup পাওয়া যায়নি: "+(e.message||'Backend configured নয়।'); }
+}
+async function requestAIAdvice() {
+  const button=$("aiAdviceBtn"), status=$("aiAdviceStatus");
+  if(!lastVals.length) { status.textContent="আগে Sensitivity Profile generate করো।"; return; }
+  button.disabled=true; status.textContent="AI advice চাওয়া হচ্ছে…";
+  const payload={device:$('phone').value.trim(),game:$('game').value,fps:$('fps').value,ram:$('ram').value,refreshRate:$('hz').value,general:lastVals[0][1],redDot:lastVals[1][1],result:$('feel').value};
+  try {
+    const response=await fetch('/.netlify/functions/ai-advice',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+    const result=await response.json(); if(!response.ok) throw new Error(result.error||'AI unavailable');
+    status.textContent=result.advice||'AI advice পাওয়া যায়নি।';
+  } catch(e) { status.textContent="AI চালু হয়নি: "+(e.message||'Backend configure করা নেই।'); }
+  finally { button.disabled=false; }
+}
+if ($("deviceFilter")) {
+  const brands=[...new Set(devices.map(d=>d[0]))].sort();
+  brands.forEach(b=>{const o=document.createElement("option");o.value=b;o.textContent=b;$("deviceBrandFilter").appendChild(o);});
+  $("deviceFilter").addEventListener("input",renderDeviceDatabase);
+  $("deviceBrandFilter").addEventListener("change",renderDeviceDatabase);
+  $("saveTest").onclick=saveNumericTest;
+  $("saveAccount").onclick=saveLocalProfile;
+  $("sendFeedback").onclick=saveLocalFeedback;
+  $("exportData").onclick=exportV7Data;
+  $("importData").onclick=importV10Data;
+  $("generateSyncKey").onclick=generateSyncKey;
+  $("uploadSync").onclick=uploadCloudBackup;
+  $("downloadSync").onclick=downloadCloudBackup;
+  $("aiAdviceBtn").onclick=requestAIAdvice;
+  renderDeviceDatabase(); renderTests(); renderFeedbackCount(); restoreLocalProfile();
+}
+
+
+// V10.4: validated local backup restore (manual, login-free device transfer).
+function mergeUnique(current, incoming, keyFn, limit) {
+  const seen = new Set(current.map(keyFn));
+  const added = incoming.filter(item => { const k = keyFn(item); if (seen.has(k)) return false; seen.add(k); return true; });
+  return [...added, ...current].slice(0, limit);
+}
+function validArray(v, max) { return Array.isArray(v) && v.length <= max; }
+async function importV10Data() {
+  const file = $('importDataFile')?.files?.[0];
+  const status = $('importStatus');
+  if (!file) { status.textContent = 'প্রথমে backup JSON ফাইল নির্বাচন করো।'; return; }
+  if (file.size > 2 * 1024 * 1024) { status.textContent = 'ফাইল ২ MB-এর বেশি; restore করা হয়নি।'; return; }
+  let data;
+  try { data = JSON.parse(await file.text()); }
+  catch (_) { status.textContent = 'JSON ফাইলটি পড়া যায়নি বা ফরম্যাট ভুল।'; return; }
+  if (!data || data.product !== 'BABU FF MAX SENSITIVITY LAB' || !['V9','V10','V8'].includes(data.version)) {
+    status.textContent = 'এটি সমর্থিত BABU FF backup file নয়।'; return;
+  }
+  const saved = data.savedProfiles ?? [];
+  const tests = data.tests ?? [];
+  const feedback = data.feedback ?? [];
+  const profile = data.localProfile ?? null;
+  if (!validArray(saved, 500) || !validArray(tests, 2000) || !validArray(feedback, 2000) || (profile !== null && (typeof profile !== 'object' || Array.isArray(profile)))) {
+    status.textContent = 'Backup-এর data structure সঠিক নয়; কোনো পরিবর্তন করা হয়নি।'; return;
+  }
+  const keys = ['babu_saved', V7_KEYS.tests, V7_KEYS.feedback, V7_KEYS.profile];
+  const before = Object.fromEntries(keys.map(k => [k, localStorage.getItem(k)]));
+  try {
+    const mergedSaved = mergeUnique(getSaved(), saved.filter(x => x && typeof x === 'object' && typeof x.text === 'string'), x => `${x.date||''}|${x.name||''}|${x.text}`, 100);
+    const mergedTests = mergeUnique(readV7(V7_KEYS.tests), tests.filter(x => x && typeof x === 'object' && typeof x.device === 'string'), x => `${x.date||''}|${x.device}|${x.game||''}|${x.weapon||''}|${x.general}|${x.red}|${x.outcome||''}`, 500);
+    const mergedFeedback = mergeUnique(readV7(V7_KEYS.feedback), feedback.filter(x => x && typeof x === 'object' && typeof x.device === 'string'), x => `${x.date||''}|${x.device}|${x.rating}|${x.result||''}|${x.message||''}`, 500);
+    localStorage.setItem('babu_saved', JSON.stringify(mergedSaved));
+    if (!writeV7(V7_KEYS.tests, mergedTests) || !writeV7(V7_KEYS.feedback, mergedFeedback)) throw new Error('storage');
+    if (profile && !writeV7(V7_KEYS.profile, profile)) throw new Error('storage');
+    renderSaved(); renderTests(); renderFeedbackCount(); restoreLocalProfile();
+    status.textContent = `Restore সম্পন্ন: ${saved.length} saved profile, ${tests.length} test ও ${feedback.length} feedback পরীক্ষা করা হয়েছে। আগের ডেটা রাখা হয়েছে।`;
+  } catch (_) {
+    keys.forEach(k => { if (before[k] === null) localStorage.removeItem(k); else localStorage.setItem(k, before[k]); });
+    status.textContent = 'Browser storage-এ জায়গা হয়নি; আগের ডেটা অপরিবর্তিত রাখা হয়েছে।';
+  }
+}
+
+
+function resetInputsOnly() {
+  const ids = ["phone","variant","chipset","gameVersion","currentGeneral","currentRed","dpiNote","dpiCustom"];
+  ids.forEach(id => { const el=$(id); if(el) el.value=""; });
+  const defaults = {ram:"4",hz:"90",fps:"60",fingers:"2",game:"Free Fire MAX",style:"balanced",goal:"all",feel:"neutral",weapon:"mixed",gyro:"off",distance:"mid",touchFeel:"normal",resolution:"unknown",touchRate:"unknown",dpi:"unknown"};
+  Object.entries(defaults).forEach(([id,value])=>{const el=$(id);if(el)el.value=value;});
+  gameMode="BR Ranked";
+  document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b.dataset.mode==="BR Ranked"));
+  selected=null;
+  $("suggest").style.display="none";
+  $("selected").style.display="none";
+  $("results").style.display="none";
+  $("empty").style.display="grid";
+  $("copyStatus").textContent="";
+  lastProfile="";
+  lastVals=[];
+  $("phone").focus();
+}
+const resetButton=$("resetForm");
+if(resetButton) resetButton.addEventListener("click",resetInputsOnly);
+
+updateQuota();renderSaved();
+// V10.6 Premium AI Phone Screenshot Scanner. Images are processed in-memory and not stored by this static site.
+let scannedPhoneData=null;
+const scanInputMap=[['scanAbout','previewAbout'],['scanSpecs','previewSpecs'],['scanDisplay','previewDisplay']];
+scanInputMap.forEach(([inputId,previewId])=>{
+ const input=$(inputId), preview=$(previewId);
+ if(!input||!preview)return;
+ input.addEventListener('change',()=>{
+  const file=input.files&&input.files[0];
+  if(!file){preview.hidden=true;preview.removeAttribute('src');return;}
+  if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>12*1024*1024){input.value='';preview.hidden=true;$('scanStatus').textContent='PNG/JPG/WebP ছবি ১২ MB-এর মধ্যে নির্বাচন করো।';return;}
+  const url=URL.createObjectURL(file);preview.src=url;preview.hidden=false;
+ });
+});
+function imageFileToDataUrl(file){return new Promise((resolve,reject)=>{
+ const img=new Image(), url=URL.createObjectURL(file);
+ img.onload=()=>{try{const max=1500,scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);resolve(canvas.toDataURL('image/jpeg',.78));}catch(e){URL.revokeObjectURL(url);reject(e);}};
+ img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('ছবিটি পড়া যায়নি।'));};img.src=url;
+ });}
+function showScanResult(data){
+ scannedPhoneData=data;$('scanResult').style.display='block';
+ const labels=[['Brand',data.brand],['Model',data.model],['Variant',data.variant],['RAM',data.ramGB!=null?data.ramGB+' GB':null],['Storage',data.storageGB!=null?data.storageGB+' GB':null],['Chipset',data.chipset],['Android',data.androidVersion],['System UI',data.osVersion],['Resolution',data.resolution],['Refresh Rate',data.refreshRateHz!=null?data.refreshRateHz+' Hz':null],['Display Size',data.displaySizeInches!=null?data.displaySizeInches+' inch':null]];
+ $('scanFields').replaceChildren();labels.forEach(([label,value])=>{const wrap=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value==null||value===''?'Not visible / Unknown':String(value);wrap.append(dt,dd);$('scanFields').append(wrap);});
+ $('scanConfidence').textContent='AI confidence: '+(data.confidence||'Needs review');$('scanMissing').textContent='যে তথ্য পাওয়া যায়নি: '+((data.missingFields||[]).join(', ')||'কোনো তথ্য অনুপস্থিত বলে AI জানায়নি')+'. '+(data.notes||'');
+}
+$('scanPhoneBtn').addEventListener('click',async()=>{
+ const about=$('scanAbout').files?.[0], specs=$('scanSpecs').files?.[0], display=$('scanDisplay').files?.[0];
+ if(!about){$('scanStatus').textContent='প্রথমে About Phone-এর স্ক্রিনশট নির্বাচন করো।';return;}
+ if(!$('scanConsent').checked){$('scanStatus').textContent='ছবি পাঠানোর আগে সম্মতির checkbox নির্বাচন করতে হবে।';return;}
+ const button=$('scanPhoneBtn');button.disabled=true;$('scanResult').style.display='none';$('scanStatus').textContent='ছবি প্রস্তুত করা হচ্ছে…';
+ try{
+  const images=[];for(const [kind,file] of [['About Phone',about],['All Specs',specs],['Display Settings',display]])if(file)images.push({kind,dataUrl:await imageFileToDataUrl(file)});
+  const payload={images};const size=JSON.stringify(payload).length;if(size>5_500_000)throw new Error('ছবিগুলোর সম্মিলিত আকার বেশি। কম ছবি বা ছোট screenshot ব্যবহার করো।');
+  $('scanStatus').textContent='AI ফোনের তথ্য পড়ছে…';
+  const response=await fetch('/.netlify/functions/phone-scan',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+  const result=await response.json();if(!response.ok)throw new Error(result.error||'AI scanner চালু হয়নি।');
+  if(!result.device||typeof result.device!=='object')throw new Error('AI থেকে সঠিক তথ্য পাওয়া যায়নি।');
+  showScanResult(result.device);$('scanStatus').textContent='স্ক্যান সম্পন্ন। তথ্য মিলিয়ে নিয়ে Apply করো।';
+ }catch(e){$('scanStatus').textContent='স্ক্যান করা যায়নি: '+(e.message||'Backend configure করা নেই।');}
+ finally{button.disabled=false;}
+});
+$('applyScanBtn').addEventListener('click',()=>{
+ if(!scannedPhoneData)return;const d=scannedPhoneData;
+ const model=[d.brand,d.model].filter(Boolean).join(' ').trim();if(model)$('phone').value=model;
+ if(d.ramGB!=null&&[3,4,6,8,12,16].includes(Number(d.ramGB)))$('ram').value=String(d.ramGB);
+ if(d.refreshRateHz!=null&&['60','90','120','144'].includes(String(d.refreshRateHz)))$('hz').value=String(d.refreshRateHz);
+ if(d.variant)$('variant').value=String(d.variant).slice(0,100);
+ if(d.chipset)$('chipset').value=String(d.chipset).slice(0,100);
+ if(d.resolution){const r=String(d.resolution);if(/720|hd/i.test(r))$('resolution').value='720';else if(/1080|fhd/i.test(r))$('resolution').value='1080';else $('resolution').value='other';}
+ selected=null;$('selected').style.display='block';$('selected').textContent='AI detected device details applied. Please verify every field before generating.';
+ $('generator').scrollIntoView({behavior:'smooth',block:'start'});$('scanStatus').textContent='তথ্য ফর্মে বসানো হয়েছে। Generate করার আগে মডেল ও সব তথ্য যাচাই করো।';
+});
+
+</script>
+
+<script>
+// PWA install support; cloud credentials are intentionally not embedded in this public file.
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;const b=document.getElementById('installAppBtn');if(b)b.hidden=false;});
+const ib=document.getElementById('installAppBtn'); if(ib) ib.addEventListener('click',async()=>{if(!deferredInstallPrompt){document.getElementById('pwaStatus').textContent='Install: browser menu থেকে Add to Home Screen ব্যবহার করো';return;} deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;ib.hidden=true;});
+if('serviceWorker' in navigator && location.protocol==='https:'){navigator.serviceWorker.register('/sw.js').then(()=>{const s=document.getElementById('pwaStatus');if(s)s.textContent='PWA: service worker registered';}).catch(()=>{const s=document.getElementById('pwaStatus');if(s)s.textContent='PWA: service worker registration failed';});}
+</script>
+</body></html>

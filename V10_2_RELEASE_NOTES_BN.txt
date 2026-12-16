@@ -1,0 +1,12 @@
+BABU FF MAX SENSITIVITY LAB — V10.2
+
+- মূল sensitivity generator ও rule-based calibration রাখা হয়েছে।
+- Saved Profiles, Test History, Feedback, JSON backup/restore রাখা হয়েছে।
+- PWA manifest, service worker, app icons ও offline shell রাখা হয়েছে।
+- Netlify AI ও recovery-key cloud sync backend scaffold রাখা হয়েছে; server configuration ছাড়া সক্রিয় নয়।
+- Android brands ও Apple iPhone-এর searchable model catalogue সম্প্রসারণ করা হয়েছে।
+- যেসব মডেলের RAM/refresh-rate নির্ভরযোগ্যভাবে নির্দিষ্ট করা নেই, সেগুলো Unknown; ভুল hardware auto-fill হয় না।
+- Canonical/SEO URL ও page version labels প্রকল্পের পরিচিত Netlify URL-এর সঙ্গে সামঞ্জস্য করা হয়েছে।
+- Welcome voice আর স্বয়ংক্রিয়ভাবে চালু হয় না।
+
+সতর্কতা: Sensitivity মান starting estimates, guaranteed headshots নয়। AI/Cloud Sync-এর জন্য Netlify variables, Supabase setup ও abuse protection প্রয়োজন। AdSense approval/live ads নিশ্চিত নয়। Deploy-এর পর বাস্তব browser/device test করতে হবে।
